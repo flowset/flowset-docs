@@ -1,249 +1,197 @@
 = Diseñador de BPMN
+:experimental:
 
-Usa el Diseñador de BPMN de Flowset para editar diagramas BPMN en IntelliJ IDEA. El Diseñador de BPMN se abre cuando abres un archivo .bpmn existente. Si creas un nuevo diagrama con Flowset Studio, se abre automáticamente en el Diseñador.
+El diseñador de BPMN es un editor basado en bpmn-js con los paneles de propiedades de Camunda 7 y Operaton. Abre archivos `.bpmn` y `.bpmn20.xml`.
 
-image::bpmn-designer.png[]
+[[create]]
+== Creación de un diagrama
 
-La interfaz del Diseñador de BPMN consta de:
+Haz clic con el botón derecho en una carpeta de la ventana de herramientas *Project* y selecciona *New | Flowset | Blank BPMN diagram*.
+
+image::flowset:studio:new-flowset-menu.png[Menú New | Flowset]
+
+Campos del cuadro de diálogo:
+
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Campo | Descripción
+
+| *Process ID*
+| El motor inicia el proceso mediante este ID.
+
+| *History time to live*
+| Cuántos días conserva el motor el historial. Valor predeterminado: 180.
+
+| *Source root*, *Directory*
+| Dónde crear el archivo. El botón de la derecha abre un selector de carpetas. Las carpetas fuera de las raíces de código fuente no se aceptan.
+
+| *Version tag* (_Additional_)
+| Etiqueta de versión. Valor predeterminado: `1.0.0`.
+|===
+
+image::flowset:studio:new-bpmn-dialog.png[Cuadro de diálogo de nuevo diagrama BPMN]
+
+*BPMN diagram from file* copia un archivo `.bpmn` o `.bpmn20.xml` existente a la carpeta seleccionada. Los procesos de Flowable no se aceptan.
+
+Para todos los elementos de *New | Flowset*:
+
+* El cuadro de diálogo rellena un ID generado, como `Process_` seguido de caracteres aleatorios. Sustitúyelo por el tuyo.
+* El ID debe empezar con una letra latina o un guion bajo y no contener caracteres especiales.
+
+NOTE: Con Jmix Studio instalado, los elementos de procesos y formularios se ocultan en los módulos de Jmix BPM. Consulta xref:setup.adoc#jmix[Jmix Studio].
+
+[[interface]]
+== Interfaz
+
+image::flowset:studio:bpmn-designer.png[Diseñador de BPMN]
 
 [cols="3,1,11", frame=none, grid=rows]
 |===
+| *Paleta*
+| (1)
+| Elementos BPMN. *{plus}* en la parte inferior abre la lista de todos los elementos con búsqueda.
+
 | *Lienzo*
-|
-| Espacio de trabajo para crear un diagrama de proceso.
-| *Paleta de BPMN*
-|(1)
-| La paleta de BPMN proporciona un conjunto completo de elementos para crear diagramas BPMN.
-| *Acciones de proceso*
 | (2)
-| Panel de acciones disponibles para el proceso.
-| *Modos del editor*
+| El diagrama.
+
+| *Context pad*
 | (3)
-| Panel para seleccionar el modo de visualización. Hay tres modos disponibles: solo XML, XML y modelo, o solo modelo.
-| *Inspector de BPMN*
+| Acciones para el elemento seleccionado: cambiar el tipo, asignar un color, añadir una anotación de texto, eliminar.
+
+| *Barra de herramientas*
 | (4)
-| El panel del inspector muestra los atributos del elemento seleccionado y permite editarlos.
-| *Botón de visibilidad*
+| Consulta los botones a continuación.
+
+| *Minimapa*
 | (5)
-| Control para mostrar u ocultar el inspector.
+| El diagrama completo con el área visible.
+
+| *Panel de propiedades*
+| (6)
+| Propiedades del elemento seleccionado o del proceso si no hay nada seleccionado.
 |===
 
-== Editor de BPMN
+Botones de la barra de herramientas:
 
-El editor de BPMN permite crear procesos directamente en el IDE.
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Botón | Acción
 
-[TIP, caption="JCEF out-of-process en IntelliJ IDEA 2025.1+"]
-====
-La función para ejecutar el navegador JCEF en un proceso independiente se implementó en IntelliJ IDEA 2025.1+ para mejorar la estabilidad (de modo que los problemas del navegador no afecten al proceso principal de IDEA). Sin embargo, actualmente hay una serie de problemas sin resolver que interfieren en el funcionamiento del navegador JCEF.
+| *Token Simulation*
+| Activa y desactiva la <<token-simulation,simulación de tokens>>.
 
-Flowset Studio desactiva esta opción por defecto. Se trata de una medida necesaria para el funcionamiento estable de JCEF hasta que JetBrains publique un parche adecuado. Puedes editar esta opción en Settings: Language & Frameworks | Flowset -> Enable JCEF in separate process.
-====
+| *Minimap*
+| Muestra u oculta el minimapa. La elección se aplica a todas las pestañas BPMN y se guarda en los xref:setup.adoc#settings[ajustes].
 
-=== Operaciones básicas
+| *Properties Panel*
+| Muestra u oculta el panel de propiedades. La elección se aplica a todas las pestañas BPMN y DMN.
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Añadir elemento*
-a| Dos métodos:
+| *Editor*, *Editor and Preview*, *Preview*
+| Solo XML, XML y diagrama, solo diagrama. Consulta <<views>>.
+|===
 
-   * Arrastrar un nuevo elemento desde la paleta al lienzo
-   * Añadir un elemento después de uno existente desde el menú contextual
-| *Cambiar el tipo de elemento*
-a| 1. Selecciona el elemento en el diagrama (haz clic en el elemento)
+Las acciones *Token Simulation*, *Minimap* y *Properties Panel* también están disponibles en *Find Action*. Para asignarles atajos de teclado, usa *Settings | Keymap*.
 
-2. Haz clic en el icono de llave inglesa del menú contextual
+[[views]]
+== Modos de vista
 
-3. Selecciona el nuevo tipo de elemento del menú contextual
+image::flowset:studio:editor-views.png[Modo Editor and Preview]
 
-| *Cambiar el color de relleno del elemento*
-a| 1. Selecciona el elemento en el diagrama (haz clic en el elemento)
+* Una pestaña nueva se abre en el último modo seleccionado.
+* El XML y el diagrama son un mismo documento. Un cambio en el diagrama aparece de inmediato en el XML, y viceversa.
+* Al colocar el cursor en el XML se selecciona el elemento en el diagrama. Al seleccionar un elemento en el diagrama, el cursor se mueve en el XML.
+* El historial de deshacer se comparte con el IDE. kbd:[Ctrl+Z] (kbd:[⌘Z] en macOS) en el lienzo deshace los cambios hechos tanto en el diagrama como en el XML.
+* Cambiar de modo no modifica el archivo.
 
-2. Haz clic en el icono de pincel del menú contextual
+[[add-elements]]
+== Adición de elementos
 
-3. Selecciona el color de relleno
+* Arrastra un elemento de la paleta al lienzo.
+* Pasa el puntero sobre *{plus}* junto al elemento seleccionado para mostrar la fila para añadir elementos: conexión, tarea, compuerta, eventos intermedios y de fin. Haz clic en *{plus}* para abrir el menú *Append element* con todos los elementos y búsqueda. Los elementos sin flujo de salida muestran un *{plus}* gris.
+* Pulsa kbd:[A] para abrir el menú *Append element* del elemento seleccionado.
 
-| *Eliminar elemento*
-a| 1. Selecciona el elemento en el diagrama (haz clic en el elemento)
+image::flowset:studio:bpmn-context-pad.png["Context pad y fila para añadir elementos",width=530]
 
-2. Haz clic en el icono de papelera del menú contextual
-|====
+image::flowset:studio:bpmn-append-menu.png[Menú Append element,width=560]
 
-== Panel de propiedades (Inspector de BPMN)
+[[edit-elements]]
+== Modificación de elementos
 
-image::bpmn-designer-inspector.png[width=450px]
+Color:: Haz clic en *Set color* en el context pad: cinco colores y *Default*. Los colores se guardan en el archivo y se muestran en Camunda Modeler.
+Tamaño:: Arrastra los tiradores de las esquinas y los lados del elemento seleccionado. Se puede cambiar el tamaño de tareas, subprocesos, actividades de llamada, pools, lanes, grupos y anotaciones de texto.
 
-El panel de propiedades permite modificar los parámetros del elemento del diagrama seleccionado. Si no hay ningún elemento seleccionado, se muestran las propiedades del proceso.
+[[navigation]]
+== Navegación por el diagrama
 
-[cols="6,3,20", frame="none", grid="rows"]
-|====
-| *Búsqueda*
-| (1)
-| Busca un atributo por su nombre; al hacer clic en el icono, se muestra un historial de búsqueda desplegable.
-| *Enlace <empty>*
-| (2)
-| Abre un cuadro de diálogo para editar texto de varias líneas. Si el texto ya está definido, la primera línea se muestra como un enlace.
-| *`v` (chevron hacia abajo)*
-| (3)
-| Abre una lista desplegable de opciones disponibles.
-| *`+` (más)*
-| (3), (4)
-| Abre un cuadro de diálogo para configurar una propiedad (Inputs, Outputs, Field injection, etc.) o un asistente para generar un elemento (Java Delegate, Execution Listeners, etc.).
-| *`>` (chevron hacia la derecha)*
-| (3)
-| Navega al código.
-|====
+* kbd:[Ctrl] (kbd:[⌘] en macOS) + rueda del ratón o el gesto de pellizcar amplía o reduce alrededor del puntero.
+* El zoom predeterminado se define en los xref:setup.adoc#settings[ajustes].
+* En el minimapa, haz clic en el marco o arrástralo para mover el área visible. Para ocultar el minimapa, haz clic en *−* en su encabezado.
+* Para abrir un subproceso contraído, haz clic en el icono de flecha de su esquina inferior derecha. La ruta de navegación de la esquina superior izquierda del lienzo vuelve al proceso principal.
+* Para buscar un elemento por nombre o ID, pulsa kbd:[Ctrl+F] (kbd:[⌘F] en macOS) con el foco en el lienzo.
 
+[[shortcuts]]
+== Atajos de teclado
 
-=== Selección de User Form / DMN / Java Delegate desde la lista desplegable
+Los atajos funcionan cuando el lienzo tiene el foco.
 
-El Inspector de BPMN permite seleccionar formularios, tablas y clases existentes del proyecto desde las listas desplegables correspondientes del panel de propiedades.
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Tecla | Acción
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *User Form*
-a| 1. Selecciona un elemento (p. ej., un evento de inicio)
-2. Establece _Form_ -> _Form type_ en _Camunda form_
-3. Haz clic en el campo _Form_ -> _Form reference_
-4. Selecciona un formulario de la lista desplegable
+| kbd:[E]
+| Editar la etiqueta del elemento seleccionado.
 
-| *DMN*
-a| 1. Selecciona una Business Rule Task en el diagrama
-2. Establece _Implementation_ -> _Task Type_ en _DMN_
-3. Haz clic en el campo _Implementation_ -> _Decision reference_
-4. Selecciona una tabla DMN de la lista desplegable
+| kbd:[R]
+| Cambiar el tipo del elemento seleccionado.
 
-| *Java Delegate*
-a| 1. Selecciona una Service Task en el diagrama de proceso
-2. Establece _Implementation_ -> _Task Type_ en _Java Class_
-3. Haz clic en el campo _Implementation_ -> _Class_
-4. Selecciona un Java Delegate de la lista desplegable
-|====
+| kbd:[A]
+| Abrir el menú *Append element* del elemento seleccionado.
 
+| kbd:[Delete], kbd:[Backspace]
+| Eliminar los elementos seleccionados.
 
-=== Generación de Task Listener / Execution Listener
+| Teclas de flecha
+| Mover los elementos seleccionados. Con kbd:[Shift], el desplazamiento es mayor.
 
-Flowset Studio permite generar plantillas de clases para Task Listener y Execution Listener.
+| kbd:[Ctrl] (kbd:[⌘] en macOS) + teclas de flecha
+| Desplazar el diagrama.
 
-*Paso 1.* Selecciona un elemento en el diagrama de proceso.
+| kbd:[H], kbd:[L], kbd:[C]
+| Herramientas de mano, lazo y conexión. kbd:[Esc] sale de la herramienta.
 
-*Paso 2.* Haz clic en el icono `+` del campo Execution Listeners o Task Listeners (para User Task).
+| kbd:[T]
+| Activar y desactivar la simulación de tokens. En la simulación: kbd:[L] muestra u oculta el registro, kbd:[Space] pausa y reanuda, kbd:[R] reinicia.
 
+| kbd:[Ctrl+F] (kbd:[⌘F])
+| Buscar un elemento por nombre o ID.
 
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z] (kbd:[⌘Z], kbd:[⌘⇧Z])
+| Deshacer y rehacer; el historial se comparte con el IDE.
+|===
 
-[cols=2, frame="none", grid="none"]
-|====
-| *Task Listener*
-| *Execution Listener*
-| image:new-task-listener-wizard.png[width=500px]
-| image:new-execution-listener-wizard.png[width=500px]
-|====
+[[copy-paste]]
+== Copiar y pegar
 
-*Paso 3.* Especifica el valor del parámetro _Event_:
+* Los elementos se copian a través del portapapeles del sistema: entre diagramas, ventanas del IDE y Camunda Modeler 5.44 o posterior.
+* Tras kbd:[Ctrl+V] (kbd:[⌘V] en macOS), los elementos siguen al puntero. Haz clic para colocarlos o pulsa kbd:[Esc] para cancelar.
+* Los ID que ya existen en el diagrama se sustituyen por otros nuevos.
+* Las propiedades que el editor no admite, como las `zeebe:*` de Camunda 8, se descartan, y el IDE muestra una notificación.
 
-[cols="1, 1,3", frame="none", grid="rows"]
-|====
-| *Task Listener*
-| *Assignment*
-| El evento se produce cuando se asigna una tarea a un usuario o grupo. Se utiliza para enviar notificaciones o registrar la asignación.
-|
-| *Create*
-| Se produce después de crear una instancia de tarea. Se utiliza para inicializar variables, establecer plazos o preparar datos.
-|
-| *Complete*
-| Se invoca cuando un usuario completa una tarea. Se utiliza para el posprocesamiento: actualizar datos, iniciar los siguientes pasos del proceso o registrar resultados.
-|
-| *Delete*
-| Se produce cuando se elimina una tarea (p. ej., cuando se interrumpe un proceso). Se utiliza para liberar recursos o cancelar acciones relacionadas.
-| *Execution Listener*
-| *Start*
-| Se produce cuando se inicia un elemento del proceso (p. ej., inicio del proceso, actividad o transición). El listener puede inicializar variables o registrar el inicio de la operación.
-|
-| *End*
-| Se produce cuando finaliza un elemento del proceso (p. ej., una actividad o el fin del proceso). Se utiliza para liberar recursos, confirmar resultados o actualizar estados.
-|
-| *Take*
-| Se activa al pasar por un flujo de secuencia (transición). Se utiliza para rastrear la ruta de ejecución del proceso o validar las condiciones de la transición.
-|====
+[[properties]]
+== Panel de propiedades
 
-*Paso 4.* Especifica el tipo de Task Listener / Execution Listener que se va a generar:
+El editor usa el panel de propiedades estándar de bpmn.io y elige el conjunto de propiedades de Camunda 7 u Operaton según el espacio de nombres del archivo.
 
-[cols="1,3", frame=none, grid=rows]
-|====
-| *Java class*
-| Permite especificar directamente una clase que implementa la interfaz ExecutionListener. El nombre completo de la clase debe estar disponible en el classpath. Se utiliza para lógica compleja que requiere código Java completo.
-| *Expression*
-| Una expresión que se ejecuta cuando se produce el evento. La expresión puede pasar al objeto invocado un objeto DelegateTask y el nombre del evento mediante `task.eventName`. También permite llamar a un método de un bean o acceder a los datos del contexto de ejecución sin crear una clase independiente. Ejemplo: `${myObject.callMethod(task, task.eventName)}`
-| *Delegate expression*
-| Una referencia a un bean (p. ej., un Spring Bean) que implementa la interfaz ExecutionListener. Se especifica en el formato `${beanName}`. Facilita la inyección de dependencias y la reutilización de la lógica.
-|====
+image::flowset:studio:bpmn-designer-inspector.png[Panel de propiedades de una tarea de servicio,width=320]
 
-Si se selecciona el tipo Expression, se habilita un campo para introducir la expresión.
+[[token-simulation]]
+== Simulación de tokens
 
-Si se selecciona el tipo Java class o Delegate expression, se muestran las siguientes acciones:
+Para comprobar el recorrido de un proceso sin motor, haz clic en *Token Simulation* o pulsa kbd:[T].
 
-* Seleccionar una clase existente en la lista desplegable (icono `v`)
-* Crear una nueva clase (icono `+`)
+* Inicia tokens desde los eventos de inicio, elige el flujo en las compuertas y dispara eventos y temporizadores.
+* Los controles de reproducir/pausar, reiniciar y el registro de la simulación están a la izquierda del lienzo. El control de velocidad está en la parte inferior.
+* El archivo no cambia. Pulsa kbd:[Esc] para volver a la edición.
 
-Al hacer clic en el icono `+`, se abre el asistente para crear un nuevo Execution Listener / Task Listener:
-
-image::create-execution-listener-wizard.png[width=500px]
-
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Class Name*
-| Nombre de la clase que se generará
-| *Package*
-| Paquete donde se ubicará la clase generada.
-|====
-
-Al hacer clic en el botón OK, se creará la clase en el paquete especificado y se completará el campo Listener Class del cuadro de diálogo New Execution Listener o New Task Listener.
-
-=== Generación de Java Delegate
-
-El Inspector de BPMN permite abrir el asistente para generar una clase Java Delegate.
-
-1. Selecciona una Service Task en el diagrama
-
-2. Establece _Implementation_ -> _Task Type_ en _Java Class_
-
-3. Haz clic en el campo _Class_ para mostrar los controles
-
-4. Haz clic en el icono `+` del campo para abrir el cuadro de diálogo de generación de una clase Java Delegate
-
-image::new-java-delegate-class-wizard.png[width=500px]
-
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Class Name*
-| Nombre de la clase que se generará
-| *Package*
-| Paquete donde se ubicará la clase generada.
-|====
-
-Al hacer clic en el botón OK, la clase generada se abre en el editor de código.
-
-== Despliegue
-
-El editor de BPMN permite desplegar el proceso en un motor Camunda/Operaton remoto.
-Para abrir el asistente de despliegue, haz clic en el icono del cohete en la barra de herramientas del editor.
-Se requiere una conexión a un motor externo configurada correctamente.
-
-image::deployment-wizard.png[width=80%]
-
-[cols="1,3", frame=none, grid=rows]
-|====
-| *Deployment name*
-| Un nombre único para identificar el paquete de despliegue. Permite encontrar y administrar fácilmente una versión específica del recurso en el sistema.
-| *Enable duplicate filtering*
-| Filtrado a nivel de archivo individual. Omite el redespliegue de recursos sin cambios dentro de un despliegue. Ahorra espacio en la base de datos al evitar la creación de duplicados.
-| *Deploy changed only*
-| Filtrado a nivel de todo el paquete de despliegue. Si ningún archivo del despliegue ha cambiado, la operación se ignora por completo. Garantiza la idempotencia y evita la creación innecesaria de versiones del recurso.
-| *Deployment source*
-| El origen desde el que se inició el despliegue (p. ej., 'Flowset Studio'). Se utiliza para auditoría y seguimiento del origen de los despliegues.
-| *Tenant ID*
-| El identificador de tenant para una arquitectura multitenant. Permite aislar procesos y datos de diferentes clientes o departamentos dentro de un único clúster de Camunda.
-|====
-
-
-
-
+image::flowset:studio:bpmn-token-simulation.png[Simulación de tokens con el registro de la simulación]

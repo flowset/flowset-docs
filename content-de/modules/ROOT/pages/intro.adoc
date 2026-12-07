@@ -11,7 +11,7 @@
 Überwachen und verwalten Sie laufende Prozesse.
 * xref:studio:index.adoc[Studio]
 +
-Modellieren Sie BPMN/DMN-Diagramme und Formulare in IntelliJ IDEA.
+Modellieren Sie BPMN/DMN-Diagramme und Formulare in IntelliJ IDEA und anderen IDEs auf Basis der IntelliJ-Plattform.
 * xref:tasklist:index.adoc[Tasklist]
 +
 Verwalten Sie Endbenutzeraufgaben mit einer React-App.
@@ -44,7 +44,7 @@ Ein Open-Source-Werkzeug zur Überwachung der Ausführung von Geschäftsprozesse
 Basiert auf dem Open-Source-Framework Jmix. Der Quellcode ist auf https://github.com/flowset/flowset-control-community[GitHub] verfügbar.
 
 ==== Studio
-Ein Plugin für https://www.jetbrains.com/idea/[IntelliJ IDEA]. Fügt einen BPMN/DMN-Editor direkt in die Entwicklungsumgebung ein, zusammen mit zusätzlichen Möglichkeiten zur Codegenerierung, Navigation usw.
+Ein Plugin für https://www.jetbrains.com/idea/[IntelliJ IDEA] und andere IDEs auf Basis der IntelliJ-Plattform, etwa PyCharm und WebStorm. Fügt die bpmn.io-Editoren für BPMN, DMN und Formulare hinzu. In IDEs mit Java-Unterstützung kommt außerdem ein Assistent für Spring-Boot-Projekte mit einer BPM-Engine hinzu.
 
 ==== Tasklist
 Eine React-basierte Anwendungsvorlage zur Verwaltung von Endbenutzeraufgaben. Der Quellcode ist auf https://github.com/flowset/flowset-tasklist-react-community[GitHub] verfügbar.

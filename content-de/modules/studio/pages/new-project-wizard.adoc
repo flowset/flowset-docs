@@ -1,121 +1,87 @@
 = Assistent für neue Projekte
 
-Verwenden Sie den Flowset-Projektassistenten, um ein neues BPM-Anwendungsprojekt in IntelliJ IDEA zu erzeugen.
+Der Assistent erstellt ein Spring-Boot-Projekt mit einer BPM-Engine: entweder in die Anwendung eingebettet oder als separater Prozess betrieben. Er ist in IDEs mit Java-Unterstützung verfügbar.
 
-[TIP, caption="BPM-Anwendungsprojekt erstellen"]
-====
-1. Gehen Sie im Hauptmenü zu *File | New | Project*.
-2. Wählen Sie im Dialog *New Project* die Option *Flowset Project*.
-====
+Um den Assistenten zu öffnen, wählen Sie *File | New | Project* und dann *Flowset*. Nachdem Sie auf *Create* geklickt haben, importiert die IDE das Projekt mit Gradle oder Maven.
 
-== Grundlegende Projektkonfiguration
+== Grundeinstellungen
 
-image::new-project-wizard.png[alt="Assistent für neue Projekte"]
+image::flowset:studio:new-project-wizard.png["Assistent New Project, Embedded Engine"]
 
-
-[cols="1,3", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| *Project Name:*
-| Geben Sie einen Namen für Ihr Projekt an.
+| Feld | Beschreibung
 
-| *Project Path:*
-| Geben Sie den Dateisystempfad für Ihr Projekt an.
+| *Application Type*
+| *Embedded Engine*: Die Engine läuft innerhalb der Anwendung. +
+*External Engine*: Die Anwendung ist ein External-Task-Client einer bereits laufenden Engine.
 
-| *Build System:*
-| Wählen Sie das Build-System **Gradle** oder **Maven**.
+| *Group*, *Artifact*
+| Basispaket (Standard: `com.example.workflow`) und Artefaktname.
 
-| *Group:*
-| Geben Sie den eindeutigen Gruppenbezeichner an (vorzugsweise ein von Ihnen kontrollierter umgekehrter Domainname, z. B. `com.example`).
+| *JDK*, *Java Version*
+| Das Projekt-JDK und das Java-Sprachlevel: 25, 21 oder 17. Die Auswahl wird durch das gewählte JDK und die Engine-Version eingeschränkt.
 
-| *Artifact:*
-| Geben Sie den Artefaktnamen innerhalb der Gruppe an (entspricht in der Regel dem Projektnamen).
+| *Engine*, *Camunda Version* / *Operaton Version*
+| Camunda 7 oder Operaton und dessen Version. Der Assistent setzt die passende Spring-Boot-Version.
 
-| *SDK:*
-| Wählen Sie das Java SDK für das Projekt aus.
-
-| *Java Version:*
-| Geben Sie das Java-Sprachniveau an.
-
-| *Engine:*
-| Wählen Sie die Process Engine: **Camunda** oder **Operaton**.
-
-| *H2 Database:*
-| Wählen Sie den H2-Datenbanktyp: **On-Disk** (persistent) oder **In-Memory** (flüchtig).
-
-| *Camunda (Operaton) Version:*
-| Wählen Sie die Version der Process Engine aus (für Camunda oder Operaton).
-
-| *Admin Username:*
-a|
-Geben Sie den Benutzernamen für die automatische Admin-Erstellung an.
-Beim ersten Start prüft Camunda, ob bereits Benutzer mit dieser ID vorhanden sind.
-Falls nicht gefunden, wird ein neues administratives Konto erstellt.
-
-*Berechtigungen:*
-
-* Mitgliedschaft in der Gruppe `camunda-admin`
-* `ALL`-Berechtigungen
-
-| *Admin Password:*
-| Geben Sie das Passwort für den Admin-Benutzer an.
+| *Spring Boot Modules*
+| Spring-Boot-Starter: *Security* und *Web*.
 |===
 
 [WARNING]
 ====
-
-Das automatische Erstellen von Benutzern ist ausschließlich eine Funktion für die Entwicklung. Nicht für den Produktiveinsatz! In Produktionsumgebungen:
-
-* Erstellen Sie Benutzer über LDAP/Keycloak
-* Fügen Sie Konten über Datenbankmigrationen hinzu
-
-*Warnung vor Sicherheitslücke:* Das Speichern von Passwörtern in `application.properties` legt diese in der Versionskontrolle (Git) offen. Verwenden Sie stets:
-
-* `.env`-Dateien
-* Kubernetes Secrets
+Wenn *Security* ausgewählt ist, gibt die generierte Sicherheitskonfiguration alle Endpunkte ohne Authentifizierung frei. Konfigurieren Sie Authentifizierung, Autorisierung und CORS vor dem Produktiveinsatz.
 ====
 
+== Eingebettete Engine
 
-== Module
-
-[cols="1, 3", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| *REST API*
-| Bietet Zugriff auf alle relevanten Engine-Schnittstellen.
-Ermöglicht die Interaktion mit der Engine über HTTP-Anfragen.
+| Feld | Beschreibung
 
-| *Webapps*
-a| Umfasst die Standard-Camunda-Module:
+| *H2 Database*
+| *In-memory* (Standard) oder *On-disk*.
 
-* Cockpit – Überwachung und Verwaltung laufender Prozesse
-* Tasklist – Oberfläche zur Bearbeitung von Benutzeraufgaben
-* Admin – administrative Oberfläche zur Systemkonfiguration und -verwaltung
+| *Modules*
+| *REST API*, *Webapps* (Cockpit, Tasklist, Admin), *Spin (XML & JSON)* (ab Camunda 7.22), *Assert* (Bibliotheken für Prozesstests).
 
-| *Spin (XML & JSON)*
-| Camunda Spin ist eine JVM-Bibliothek zur vereinfachten Verarbeitung von XML und JSON in Java und JVM-basierten Sprachen (z. B. Groovy, JavaScript).
-Sie bietet eine Fluent-API mit leichtgewichtigen Wrappern für Datenformate.
-
-| *Assert*
-a| Umfasst Testbibliotheken:
-
-* Camunda Assert – automatisiertes Testen von Geschäftsprozessen
-* JUnit/Mockito – Integration mit Test-Frameworks
-
-| *Security*
-| Spring Boot Security stellt Authentifizierung und Autorisierung für Camunda-7-Projekte bereit.
-Es sichert den Zugriff auf die Oberflächen von Cockpit, Tasklist und Admin und stellt sicher, dass nur autorisierte Benutzer Prozesse verwalten können.
-
-| *Web*
-a| Das Spring-Boot-Web-Modul ergänzt:
-
-* Eingebetteten Webserver (standardmäßig Tomcat)
-* Spring MVC zur Verarbeitung von HTTP-Anfragen
-* Unterstützung für REST-Controller und JSON-Serialisierung
-
-Wird automatisch mit camunda-bpm-spring-boot-starter integriert.
+| *Admin Username*, *Admin Password*
+| Die Engine legt dieses Administratorkonto beim ersten Start an. Standard: `user` / `pass`.
 |===
-
 
 [WARNING]
 ====
-Beim Hinzufügen von Spring Boot Security öffnet die generierte Standard-WebSecurityConfiguration den Zugriff auf alle Endpunkte vollständig ohne Authentifizierung. Verwenden Sie sie niemals in der Produktion ohne Anpassungen. Konfigurieren Sie stets Authentifizierung, Autorisierung und CORS-Richtlinien entsprechend den Sicherheitsanforderungen.
+Das Anlegen des Administrators beim Start ist nur für die Entwicklung gedacht. Verwalten Sie Benutzer im Produktivbetrieb über LDAP, Keycloak oder Ähnliches.
 ====
+
+== Externe Engine
+
+image::flowset:studio:new-project-wizard-external.png["Assistent New Project, External Engine mit Authentifizierung"]
+
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Feld | Beschreibung
+
+| *URL*
+| Adresse der Engine. Standard: `http://localhost:8080`.
+
+| *Enable Authentication*, *Authentication type*
+| *Basic*: *Login* und *Password*. *Bearer Token*: das Token.
+|===
+
+== Generiertes Projekt
+
+* Eingebettete Engine: ein Beispielprozess mit einem Java Delegate. Externe Engine: ein External-Task-Handler.
+* Eine Klasse `WorkflowTest` mit einem Prozesstest.
+* Im Assistenten eingegebene Passwörter und Tokens werden in der Datei `.env` im Projektstammverzeichnis gespeichert. Die Datei ist in `.gitignore` eingetragen; `application.properties` importiert sie.
+
+Der Assistent erstellt keine Run-Konfiguration. Um die Anwendung zu starten, klicken Sie auf das Ausführen-Symbol neben der Methode `main` der Anwendungsklasse.
+
+[[deploy]]
+== Deployment von Modellen
+
+* Eingebettete Engine: Beim Start deployt die Anwendung alle `.bpmn`-, `.dmn`- und `.form`-Dateien aus `src/main/resources`. Dies wird über `auto-deployment-enabled` und `deployment-resource-pattern` in `application.properties` festgelegt. Dateien mit den Endungen `.bpmn20.xml` und `.dmn.xml` sind nicht im Muster enthalten: Fügen Sie sie hinzu, wenn Sie diese Endungen verwenden.
+* Externe Engine: Die Anwendung deployt keine Modelle. Deployen Sie sie selbst in die Engine, zum Beispiel aus xref:control:deploy-process.adoc[Flowset Control] oder über die REST API der Engine.
+
+Unter xref:ROOT:quick-start.adoc[] finden Sie eine Schritt-für-Schritt-Anleitung mit einem generierten Projekt.

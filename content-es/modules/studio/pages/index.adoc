@@ -1,39 +1,42 @@
 = Flowset Studio
 :navtitle: Studio
 :page-layout: module-home
-:description: Flowset Studio permite a los desarrolladores aprovechar el ecosistema de Java y Spring Boot para crear aplicaciones empresariales con un enfoque BPMN. Es una herramienta todo en uno que cubre el ciclo completo, desde el modelado hasta el despliegue.
+:description: Flowset Studio añade los editores de bpmn.io para diagramas BPMN, decisiones DMN y formularios a IntelliJ IDEA y otros IDE basados en IntelliJ. Es compatible con Camunda 7, Operaton y motores compatibles.
 :page-hero-primary: setup.adoc|Instalar el plugin
-:page-hero-secondary: new-project-wizard.adoc|Crear un proyecto
+:page-hero-secondary: bpmn-designer.adoc|Crear un diagrama BPMN
 
 == Primeros pasos
 
 [.cards]
 * xref:setup.adoc[]
 +
-Instalación del plugin Flowset Studio en IntelliJ IDEA.
+Requisitos, instalación, actualización desde 2026.0.1 y ajustes.
 * xref:new-project-wizard.adoc[]
 +
-Generar un nuevo proyecto de aplicación BPM.
+Un proyecto Spring Boot con motor embebido o externo.
 
 == Diseñadores
 
 [.cards]
 * xref:bpmn-designer.adoc[]
 +
-Edición de diagramas BPMN en IntelliJ IDEA.
+Diagramas BPMN, con simulación de tokens y minimapa.
 * xref:dmn-designer.adoc[]
 +
 Diagramas de requisitos de decisión, tablas de decisión y expresiones literales.
 * xref:user-form-designer.adoc[]
 +
-Edición de formularios de Camunda en IntelliJ IDEA.
+Formularios para tareas de usuario y eventos de inicio.
 
-== Funciones principales
+== Archivos compatibles
 
-* Estructura de proyecto explícita
-* Navegación entre objetos relacionados con el proceso
-* Trabajo con procesos locales y remotos
-* Búsqueda inteligente
-* Modelador de procesos de negocio
-* Autocompletado inteligente de código y validaciones
-* Generación de servicios y Java Delegates
+[cols="1,2,2", options="header", frame=none, grid=rows]
+|===
+| Tipo | Archivos | Se abren como texto
+
+| BPMN | `.bpmn`, `.bpmn20.xml` | Procesos de Flowable y Activiti
+| DMN | `.dmn`, `.dmn.xml` | Versiones de DMN distintas de la 1.3
+| Formularios | JSON `.form` | —
+|===
+
+Los procesos de Camunda 8 se abren, pero el panel de propiedades muestra las propiedades de Camunda 7.

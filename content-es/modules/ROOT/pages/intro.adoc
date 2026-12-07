@@ -11,7 +11,7 @@
 Monitorea y administra los procesos en ejecución.
 * xref:studio:index.adoc[Studio]
 +
-Modela diagramas BPMN/DMN y formularios en IntelliJ IDEA.
+Modela diagramas BPMN/DMN y formularios en IntelliJ IDEA y otros IDE basados en IntelliJ.
 * xref:tasklist:index.adoc[Tasklist]
 +
 Gestiona tareas de usuarios finales con una aplicación React.
@@ -44,7 +44,7 @@ Una herramienta de código abierto para monitorear la ejecución de procesos de 
 Está construida sobre Jmix, un framework de código abierto. El código fuente está disponible en https://github.com/flowset/flowset-control-community[GitHub].
 
 ==== Studio
-Un plugin para https://www.jetbrains.com/idea/[IntelliJ IDEA]. Añade un editor BPMN/DMN directamente al entorno de desarrollo, junto con funciones adicionales para generación de código, navegación y otras tareas.
+Un plugin para https://www.jetbrains.com/idea/[IntelliJ IDEA] y otros IDE basados en IntelliJ, como PyCharm y WebStorm. Añade los editores de bpmn.io para BPMN, DMN y formularios. En los IDE con soporte para Java, también añade un asistente para proyectos Spring Boot con un motor BPM.
 
 ==== Tasklist
 Una plantilla de aplicación basada en React para gestionar tareas de usuarios finales. El código fuente está disponible en https://github.com/flowset/flowset-tasklist-react-community[GitHub].

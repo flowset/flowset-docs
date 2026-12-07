@@ -1,86 +1,66 @@
-= Diseñador de formularios de usuario
+= Diseñador de formularios
 
-Usa el Diseñador de formularios de Flowset para editar Camunda Forms en IntelliJ IDEA. El Diseñador de formularios se abre cuando abres un archivo .form existente. Si creas un nuevo formulario con Flowset Studio, se abre automáticamente en el Diseñador.
+El diseñador de formularios es un editor basado en form-js para formularios de tareas de usuario y formularios de inicio. Abre archivos JSON `.form`.
 
-image::form-designer.png[]
+[[create]]
+== Creación de un formulario
 
-La interfaz del Diseñador de formularios consta de:
+Haz clic con el botón derecho en una carpeta de la ventana de herramientas *Project* y selecciona *New | Flowset | Blank process form*. El cuadro de diálogo solo pide el *Form ID* y la carpeta.
+
+image::flowset:studio:new-form-dialog.png[Cuadro de diálogo New Form,width=550]
+
+*Process form from file* copia un formulario existente a la carpeta seleccionada.
+
+Las reglas de los ID, los conflictos de nombres de archivo y el comportamiento en los módulos de Jmix BPM son los mismos que para los diagramas BPMN. Consulta xref:bpmn-designer.adoc#create[Creación de un diagrama].
+
+[[interface]]
+== Interfaz
+
+image::flowset:studio:form-designer.png[Diseñador de formularios]
 
 [cols="3,1,11", frame=none, grid=rows]
 |===
-| *Acciones de formulario*
+| *Paleta*
 | (1)
-| Panel de acciones disponibles para el formulario.
-| *Paleta de componentes*
-| (2)
-| La paleta de componentes proporciona un conjunto completo de elementos para crear formularios.
-| *Modos del editor*
-| (3)
-| Panel para seleccionar el modo de visualización. Hay tres modos disponibles: solo JSON, JSON y formulario, o solo formulario.
+| Componentes de formulario agrupados por tipo, con búsqueda.
+
 | *Lienzo*
+| (2)
+| El formulario.
+
+| *Barra de herramientas*
+| (3)
+| Solo los botones de modo de vista.
+
+| *Panel de propiedades*
 | (4)
-| Espacio de trabajo para crear un formulario.
-| *Inspector de formularios*
-| (5)
-| El panel del inspector muestra los atributos del elemento seleccionado y permite editarlos.
-| *Botón de visibilidad*
-| (6)
-| Control para mostrar u ocultar el inspector.
+| Propiedades del componente seleccionado o del formulario si no hay nada seleccionado.
 |===
 
-== Editor de formularios
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Acción | Cómo
 
-El editor de formularios permite crear formularios directamente en el IDE.
+| *Añadir un componente*
+| Arrástralo de la paleta al lienzo.
 
-=== Operaciones básicas
+| *Cambiar el orden*
+| Arrastra el componente a una nueva posición.
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Añadir elemento*
-| Arrastra un nuevo elemento desde la Paleta de componentes al lienzo.
-| *Cambiar el orden de los elementos*
-| Arrastra el elemento a un nuevo lugar del formulario.
-| *Eliminar elemento*
-| Selecciona el elemento en el lienzo (haz clic en el elemento) y haz clic en el icono de papelera.
-|====
+| *Eliminar*
+| Haz clic en la papelera del componente seleccionado.
+|===
 
-== Panel de propiedades (Inspector de formularios)
+[[views]]
+== Modos de vista
 
-image::form-designer-inspector.png[width=450px]
+Los modos de vista funcionan como en el diseñador de BPMN, con el JSON del formulario. Consulta xref:bpmn-designer.adoc#views[Modos de vista].
 
-El panel de propiedades permite modificar los parámetros del elemento de formulario seleccionado. Si no hay ningún elemento seleccionado, se muestran las propiedades del formulario.
+[[properties]]
+== Panel de propiedades
 
-[cols="6,3,20", frame="none", grid="rows"]
-|====
-| *Búsqueda*
-| (1)
-| Busca un atributo por su nombre; al hacer clic en el icono, se muestra un historial de búsqueda desplegable.
-| *Enlace <empty>*
-| (2)
-| Abre un cuadro de diálogo para editar texto de varias líneas. Si el texto ya está definido, la primera línea se muestra como un enlace.
-| *`+` (más)*
-| (3)
-| Abre un cuadro de diálogo para establecer una propiedad o un asistente para generar un elemento.
-|====
+El editor usa el panel de propiedades estándar de form-js.
 
-== Despliegue
+image::flowset:studio:form-designer-inspector.png[Panel de propiedades de un campo de texto,width=320]
 
-El editor de formularios permite desplegar el formulario en un motor Camunda/Operaton remoto.
-Para abrir el asistente de despliegue, haz clic en el icono del cohete en la barra de herramientas del editor (panel Form Actions).
-Se requiere una conexión a un motor externo configurada correctamente.
-
-image::form-deployment-wizard.png[width=80%]
-
-[cols="1,3", frame=none, grid=rows]
-|====
-| *Deployment name*
-| Un nombre único para identificar el paquete de despliegue. Permite encontrar y administrar fácilmente una versión específica del recurso en el sistema.
-| *Enable duplicate filtering*
-| Filtrado a nivel de archivo individual. Omite el redespliegue de recursos sin cambios dentro de un despliegue. Ahorra espacio en la base de datos al evitar la creación de duplicados.
-| *Deploy changed only*
-| Filtrado a nivel de todo el paquete de despliegue. Si ningún archivo del despliegue ha cambiado, la operación se ignora por completo. Garantiza la idempotencia y evita la creación innecesaria de versiones del recurso.
-| *Deployment source*
-| El origen desde el que se inició el despliegue (p. ej., 'Flowset Studio'). Se utiliza para auditoría y seguimiento del origen de los despliegues.
-| *Tenant ID*
-| El identificador de tenant para una arquitectura multitenant. Permite aislar procesos y datos de diferentes clientes o departamentos dentro de un único clúster de Camunda.
-|====
+NOTE: Camunda 7 no abre los formularios que contienen los componentes *File picker* o *Document preview*. Operaton y Flowset Tasklist sí los abren.

@@ -1,30 +1,93 @@
 [[setup-flowset-studio]]
 = Einrichtung
 
+Das Plugin heißt *Flowset | BPM Studio*.
+
+[[requirements]]
+== Anforderungen
+
+* Eine IDE auf Basis der IntelliJ-Plattform in Version 2026.1, 2026.2 oder 2026.3, zum Beispiel IntelliJ IDEA, PyCharm oder WebStorm.
+* Das mitgelieferte Plugin *Web Browser (JCEF)* muss aktiviert sein. Die Editoren laufen darin; ohne dieses Plugin werden Modelldateien als Text geöffnet.
+* Der xref:new-project-wizard.adoc[] ist nur in IDEs mit Java-Unterstützung verfügbar.
+
 [[install-intellij]]
-== Installation in IntelliJ IDEA
+== Installation über den Marketplace
 
-Das **Flowset Studio**-Plugin erweitert die Funktionalität von IntelliJ IDEA um Unterstützung für die Entwicklung und das Testen von BPM-Prozessen.
-
-=== Methode 1 (empfohlen): Installation über den Marketplace
-
-. Öffnen Sie IntelliJ IDEA.
-. Gehen Sie zum Menü: `IntelliJ IDEA → Settings → Plugins`.
+. Öffnen Sie *Settings | Plugins*.
 +
-image::studio-settings.png[Studio-Einstellungen]
-. Wechseln Sie zur Registerkarte *Marketplace* und geben Sie in das Suchfeld ein: `Flowset`.
+image::flowset:studio:studio-settings.png[Settings | Plugins]
+. Suchen Sie auf der Registerkarte *Marketplace* nach `Flowset`.
 +
-image::marketplace-search.png[Suche nach dem Flowset-Plugin]
-. Klicken Sie auf *Install*, um das Plugin zu installieren.
-. Starten Sie IntelliJ IDEA neu, um es zu aktivieren.
+image::flowset:studio:marketplace-search.png[Suche nach dem Flowset-Plugin]
+. Klicken Sie auf *Install*. Starten Sie die IDE neu, wenn Sie dazu aufgefordert werden.
 
-=== Methode 2: manuelle Installation
+== Installation von der Festplatte
 
-. Laden Sie das Plugin-Archiv über den bereitgestellten https://flowset.io/downloads#studio[Link] herunter.
-. Öffnen Sie in IntelliJ IDEA das Menü: `Settings → Plugins → ⚙️ → Install Plugin from Disk`.
+. Laden Sie das Archiv für Ihre IDE-Version von https://flowset.io/downloads#studio[flowset.io^] herunter:
 +
-image::install-from-disk.png[Installation des Plugins aus einem Archiv]
-. Wählen Sie das heruntergeladene Plugin-Archiv aus.
-. Bestätigen Sie die Installation und starten Sie die IDE neu.
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| IDE | Archiv
 
-Nach erfolgreicher Installation erscheint in der IDE ein Bereich **Flowset Studio**, über den Sie Prozesse erstellen, bearbeiten und ausführen können.
+| 2026.3.x | `flowset-studio-<version>-263.zip`
+| 2026.2.x | `flowset-studio-<version>-262.zip`
+| 2026.1.x | `flowset-studio-<version>-261.zip`
+|===
+. Öffnen Sie *Settings | Plugins*, klicken Sie auf ⚙ und wählen Sie *Install Plugin from Disk*.
++
+image::flowset:studio:install-from-disk.png[Installation des Plugins von der Festplatte]
+. Wählen Sie das Archiv aus. Starten Sie die IDE neu, wenn Sie dazu aufgefordert werden.
+
+== Aktualisierung von 2026.0.1
+
+Version 2026.1 wird über 2026.0.1 als reguläres Update installiert.
+
+* Weisen Sie die Tastenkombinationen für Plugin-Aktionen unter *Settings | Keymap* neu zu.
+* Ersetzen Sie die eigenen Run-Konfigurationen des Plugins durch Standardkonfigurationen vom Typ *Application*.
+
+[NOTE, caption="In 2026.1 entfernt"]
+====
+In Version 2026.1 entfallen der Inspector und der Flowset Explorer, Engine-Verbindungen und Deployment, Entwürfe und BPM-Archive, Codegenerierung, BPM-Navigation und -Inspektionen, die Verwaltung von Gradle- und Maven-Abhängigkeiten, die Migration zu Operaton sowie die Flowable-Integration.
+Wenn Sie eine dieser Funktionen benötigen oder die IDE in Version 2025.2–2025.3 verwenden, bleiben Sie bei 2026.0.1.
+
+Wie Sie Modelle ohne das Plugin deployen, lesen Sie unter xref:new-project-wizard.adoc#deploy[Deployment von Modellen].
+====
+
+[[jmix]]
+== Jmix Studio
+
+Flowset Studio und Jmix Studio können in derselben IDE installiert sein. Die BPMN- und Formulardateien teilen sie wie folgt auf:
+
+* In einem Modul mit Jmix BPM öffnen die Designer von Jmix Studio Formulare und Prozesse, die den Jmix-BPM-Namespace verwenden. *New | Flowset* enthält in solchen Modulen keine Einträge für Prozesse und Formulare. Camunda-7- und Operaton-Prozesse sowie DMN-Dateien werden in Flowset Studio geöffnet.
+* Außerhalb von Jmix-BPM-Modulen öffnet Flowset Studio alle unterstützten Dateien.
+
+[[welcome]]
+== Willkommensseite
+
+Nach der Installation öffnet das Plugin einmalig die Registerkarte *Welcome*. Um sie erneut zu öffnen, wählen Sie *Help | Flowset Welcome*. Mit *Copy* auf dieser Registerkarte kopieren Sie die Versionen von Plugin und IDE für eine Supportanfrage.
+
+[[settings]]
+== Einstellungen
+
+Öffnen Sie *Settings | Languages & Frameworks | Flowset*:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Einstellung | Beschreibung
+
+| *Editor zoom*
+| Standardzoom der Editoren.
+
+| *Show the minimap in BPMN editors*
+| Zeigt die Minimap im xref:bpmn-designer.adoc[] an. Die Schaltfläche *Minimap* in der Symbolleiste ändert dieselbe Einstellung.
+
+| *Send anonymous usage statistics*
+| Standardmäßig aktiviert. Siehe <<statistics>>.
+|===
+
+[[statistics]]
+== Nutzungsstatistiken und Fehlerberichte
+
+Studio sendet anonyme Nutzungsstatistiken. Projektcode und Dateiinhalte werden niemals gesendet. Um die Statistiken abzuschalten, deaktivieren Sie *Send anonymous usage statistics* unter <<settings>>.
+
+Wenn im Plugin ein Fehler auftritt, zeigt die IDE eine Fehlerbenachrichtigung an. Um einen Bericht zu senden, öffnen Sie den Fehler und klicken Sie auf *Report to Flowset Studio team*. Der Bericht enthält den Stacktrace, Ihren Kommentar, die Versionen von Plugin, IDE, Betriebssystem und Java sowie eine anonyme Installations-ID.

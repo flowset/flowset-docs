@@ -1,67 +1,71 @@
 = Schnellstart
 
-In dieser Anleitung durchlaufen Sie den gesamten Weg: von der Installation bis zur Prozessmodellierung.
+Diese Anleitung führt Sie von der Installation von Flowset Studio bis zur Ausführung eines modellierten Prozesses.
 
-Lernen wir Flowset anhand des Demoprozesses **„Dienstreiseantrag“** kennen.
+Als Beispiel dient der Demoprozess *Dienstreiseantrag*.
 
 TIP: Möchten Sie Flowset Control sofort ausprobieren? Öffnen Sie die https://demo-control.flowset.io[öffentliche Demo-Umgebung^] und erkunden Sie die Oberfläche in wenigen Minuten.
 
 == Voraussetzungen
 
-Bevor Sie beginnen, stellen Sie sicher, dass Sie die erforderlichen Werkzeuge installiert haben (ausführliche Anleitungen finden Sie in separaten Abschnitten):
+Installieren Sie die folgenden Werkzeuge. Jeder Link führt zur jeweiligen Einrichtungsseite:
 
 * xref:studio:setup.adoc[Flowset Studio] — eine Umgebung zur Modellierung von BPMN-Diagrammen und Formularen.
 * xref:control:setup.adoc[Flowset Control] — eine Weboberfläche zur Prozessüberwachung und -verwaltung.
 
 == Demoprozess
 
-Wir modellieren einen Dienstreiseantragsprozess, der aus drei Elementen besteht:
+Der Prozess besteht aus drei Elementen:
 
-* **Start Event** mit einem *Startformular* (Camunda Form) — der Mitarbeiter gibt die Daten ein.
-* **Service Task** (`JavaDelegate`) — emuliert die Benachrichtigung der Buchhaltungsabteilung (protokolliert die Daten).
-* **End Event** — beendet den Prozess.
+* *Start Event* mit einem Startformular (Camunda Form): Der Mitarbeiter gibt die Daten ein.
+* *Service Task*: ein `JavaDelegate`, der die Daten protokolliert, anstatt die Buchhaltungsabteilung zu benachrichtigen.
+* *End Event*: beendet den Prozess.
 
-image::quick-start-process.png[Demoprozess]
+image::flowset:ROOT:quick-start-process.png[Demoprozess]
 
 == Schritt 1. Erstellen eines Diagramms in *Flowset Studio*
 
-Zunächst erstellen wir eine einfache Spring Boot-Anwendung mit dem Flowset Studio-Plugin.
+Erstellen Sie mit dem Plugin Flowset Studio eine Spring-Boot-Anwendung.
 
 [NOTE]
-Die Installationsanleitung für Flowset Studio finden Sie unter xref:studio:setup.adoc[dem Link].
+Zur Installation siehe xref:studio:setup.adoc[].
 
-1. Starten Sie Studio und erstellen Sie eine neue Anwendung mit einer eingebetteten BPM-Engine.
+1. Wählen Sie in IntelliJ IDEA *File | New | Project* und dann *Flowset*. Geben Sie die Parameter an:
+* *Name:* `flowset-quick-start`
+* *Application Type:* Embedded Engine
+* *Engine:* Operaton
+* *Admin Username* und *Admin Password:* die Anmeldedaten für die Webanwendungen der Engine. Standard: `user` / `pass`.
 +
-image:studio-new-project.png[Erstellen einer neuen Anwendung]
+Lassen Sie die übrigen Felder unverändert und klicken Sie auf *Create*.
++
+image:flowset:ROOT:studio-new-project.png[Erstellen einer neuen Anwendung]
 +
 [NOTE]
-Derzeit können Sie zwischen *Camunda* und *Operaton* wählen.
+Die Liste *Engine* bietet *Camunda* und *Operaton* an. Der Assistent wählt die Spring-Boot-Version, die zur Engine-Version passt.
 
-2. Wählen Sie im *Flowset Explorer*: *Processes → New → Blank diagram*.
+2. Klicken Sie im Toolfenster *Project* mit der rechten Maustaste auf den Ordner `src/main/resources/processes` und wählen Sie *New | Flowset | Blank BPMN diagram*.
 +
-image:studio-new-process-1.png[Erstellen eines neuen Diagramms]
+image:flowset:ROOT:studio-new-process-1.png[Erstellen eines neuen Diagramms]
 
-3. Geben Sie die Parameter an:
+3. Geben Sie die Parameter an und klicken Sie auf *OK*:
 * *Process ID:* `business-trip-process`
 * *Process name:* `Business trip process`
 +
-image:studio-new-process-2.png[Ausfüllen der Prozesseigenschaften]
+Übernehmen Sie die Standardwerte für *History time to live* (180 Tage), *Source root* und *Directory*. Die optionalen Felder *Version tag* und *Documentation* befinden sich im Abschnitt *Additional*.
++
+image:flowset:ROOT:studio-new-process-2.png[Ausfüllen der Prozesseigenschaften]
 
-4. Platzieren Sie die Elemente auf dem Diagramm: *Start Event → Service Task → End Event* und verbinden Sie sie.
+4. Fügen Sie ein *Start Event* mit dem Namen `Trip requested`, einen *Service Task* mit dem Namen `Notify the accounting department` und ein *End Event* mit dem Namen `Request sent` hinzu und verbinden Sie sie in dieser Reihenfolge. Ziehen Sie die Elemente aus der Palette, oder wählen Sie ein Element aus und klicken Sie daneben auf *{plus}*, um das nächste anzufügen.
 +
-image:studio-new-process-3.png[Erstellen des Diagramms]
+image:flowset:ROOT:studio-new-process-3.png[Erstellen des Diagramms]
 
-5. Konfigurieren Sie den *Service Task* und generieren Sie eine neue Klasse über das Symbol „+“ im Feld *Class*:
-* *Name:* Buchhaltungsabteilung benachrichtigen
-* *Task type:* Java Class
+5. Wählen Sie den *Service Task* aus und klappen Sie im Eigenschaftenbereich die Gruppe *Implementation* auf:
+* *Type:* Java class
+* *Java class:* `com.example.workflow.delegate.NotifyJavaDelegate`
 +
-image:studio-new-process-4.png[Konfiguration des Service Task]
-+
-Geben Sie `NotifyJavaDelegate` als Namen der neuen Klasse ein:
-+
-image:studio-new-delegate-1.png[Erstellen einer Klasse für den Service Task]
+image:flowset:ROOT:studio-new-process-4.png[Konfiguration des Service Task]
 
-6. Fügen Sie die folgende Implementierung zu `NotifyJavaDelegate` hinzu:
+6. Erstellen Sie die Klasse `NotifyJavaDelegate` im Paket `com.example.workflow.delegate` (neben der vom Assistenten generierten Klasse `SayHelloDelegate`) mit der folgenden Implementierung:
 +
 .NotifyJavaDelegate.java
 [source,java]
@@ -92,77 +96,73 @@ public class NotifyJavaDelegate implements JavaDelegate {
 ----
 +
 [NOTE]
-`NotifyJavaDelegate` emuliert die Integration mit einem externen Buchhaltungsdienst.
+`NotifyJavaDelegate` steht stellvertretend für den Aufruf eines externen Buchhaltungsdienstes.
 
 == Schritt 2. Erstellen des Startformulars
 
-Nun erstellen wir ein Benutzerformular für den Dienstreiseantrag.
+Erstellen Sie das Startformular für den Antrag.
 
-1. Wählen Sie im *Flowset Explorer*: *Forms → New → Blank form*.
+1. Klicken Sie mit der rechten Maustaste auf den Ordner `processes` und wählen Sie *New | Flowset | Blank process form*.
 +
-image:studio-new-form-1.png[Erstellen eines neuen Formulars]
+image:flowset:ROOT:studio-new-form-1.png[Erstellen eines neuen Formulars]
 
-2. Füllen Sie im Dialog zur Formularerstellung aus:
+2. Setzen Sie im Dialog zur Formularerstellung *Form ID* auf `start-form` und klicken Sie auf *OK*.
 +
-* *Form ID:* `start-form`.
-+
-image:studio-new-form-2.png[Ausfüllen der Formulareigenschaften]
+image:flowset:ROOT:studio-new-form-2.png[Ausfüllen der Formulareigenschaften]
 
-3. Fügen Sie mit dem visuellen Editor die folgenden Felder hinzu:
+3. Ziehen Sie die folgenden Komponenten aus der Palette auf das Formular und legen Sie jeweils *Field label* und *Key* fest. Aktivieren Sie für jedes Feld *Required* in der Gruppe *Validation*.
 +
 |===
-|Name |Key |Typ |Erforderlich?
+|Field label |Key |Komponente |Erforderlich?
 
 |Name
 |employeeName
-|TextField
+|Text field
 |Ja
 
-|Reiseziel
+|Destination
 |destination
-|TextField
+|Text field
 |Ja
 
-|Startdatum
+|Start date
 |startDate
-|Date
+|Date time, Untertyp *Date*
 |Ja
 
-|Enddatum
+|End date
 |endDate
-|Date
+|Date time, Untertyp *Date*
 |Ja
 
-|Zweck
+|Purpose
 |purpose
-|TextArea
+|Text area
 |Ja
 |===
 +
-image:studio-new-form-3.png[Formular-Builder]
+image:flowset:ROOT:studio-new-form-3.png[Formular-Builder]
 
-4. Binden Sie das Formular an das *Start Event*:
+4. Öffnen Sie das Diagramm, wählen Sie das *Start Event* aus und klappen Sie im Eigenschaftenbereich die Gruppe *Forms* auf:
 +
-* *Form type:* Camunda form
-* *Form reference:* start-form.form [start-form]
+* *Type:* Camunda Forms
+* *Form reference:* `start-form`
+* *Binding:* latest
 +
-image:studio-new-form-4.png[Formularbindung]
-
-Ihr Prozess ist fertig!
+image:flowset:ROOT:studio-new-form-4.png[Formularbindung]
 
 == Schritt 3. Ausführen und Testen
 
-1. Starten Sie Ihre Spring Boot-Anwendung.
+1. Öffnen Sie `FlowsetQuickStartApplication` und klicken Sie auf das Ausführen-Symbol neben der Methode `main`. IntelliJ IDEA erstellt eine Run-Konfiguration und startet die Anwendung. Prozess und Formular werden automatisch deployt.
 +
-image::studio-start-project.png[]
+image::flowset:ROOT:studio-start-project.png[Start der Anwendung über die Methode main]
 +
-2. Öffnen Sie *Operaton Tasklist* unter: http://localhost:8080
+2. Öffnen Sie *Operaton Tasklist* unter http://localhost:8080 und melden Sie sich an.
++
 [NOTE]
-Die Anmeldedaten sind in `application.properties` angegeben. Standard: *admin/admin*.
+Der Benutzername ist der *Admin Username* aus dem Assistenten (Standard: `user`). Das Passwort ist das *Admin Password*: Der Assistent speichert es in der Datei `.env` im Projektstammverzeichnis, die nicht in Git eingecheckt wird. `application.properties` importiert `.env` und übergibt das Passwort an die Engine.
 +
-image::studio-application-properties.png[]
-+
-Geben Sie Ihren Benutzernamen und Ihr Passwort ein.
+image::flowset:ROOT:studio-application-properties.png[In application.properties importierte .env]
 +
 image::tasklist-start-process-1.png[Operaton Tasklist]
 
@@ -176,7 +176,11 @@ Klicken Sie auf *Start*.
 +
 image:tasklist-start-process-4.png[Prozessformular]
 +
-Nach Abschluss des Prozesses erscheint ein Protokolleintrag mit den übermittelten Daten.
+Nach Abschluss des Prozesses enthält das Anwendungsprotokoll einen Eintrag mit den übermittelten Daten:
++
+----
+Business trip request: Alex Smith → Berlin (2027-01-11 — 2027-01-14). Purpose: Partner meeting
+----
 +
 image::tasklist-start-process-6.png[]
 
@@ -185,7 +189,7 @@ image::tasklist-start-process-6.png[]
 Sie können die Prozessausführung mit Flowset Control anzeigen. Starten Sie dazu Control und verbinden Sie es mit Ihrer Anwendung.
 
 [NOTE]
-Installationsanleitung für Flowset Control: xref:control:setup.adoc[Link].
+Zur Installation siehe xref:control:setup.adoc[].
 
 1. Melden Sie sich bei der Anwendung an:
 +

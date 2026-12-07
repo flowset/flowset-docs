@@ -1,39 +1,42 @@
 = Flowset Studio
 :navtitle: Studio
 :page-layout: module-home
-:description: Flowset Studio ermöglicht es Entwicklern, das Java- und Spring-Boot-Ökosystem für die Entwicklung von Unternehmensanwendungen nach dem BPMN-Ansatz zu nutzen. Flowset Studio bietet Entwicklern ein All-in-One-Werkzeug von der Modellierung bis zum Deployment.
+:description: Flowset Studio ergänzt IntelliJ IDEA und andere IDEs auf Basis der IntelliJ-Plattform um die bpmn.io-Editoren für BPMN-Diagramme, DMN-Entscheidungen und Formulare. Unterstützt werden Camunda 7, Operaton und kompatible Engines.
 :page-hero-primary: setup.adoc|Plugin installieren
-:page-hero-secondary: new-project-wizard.adoc|Projekt erstellen
+:page-hero-secondary: bpmn-designer.adoc|BPMN-Diagramm erstellen
 
 == Erste Schritte
 
 [.cards]
 * xref:setup.adoc[]
 +
-Das Plugin Flowset Studio in IntelliJ IDEA installieren.
+Anforderungen, Installation, Aktualisierung von 2026.0.1 und Einstellungen.
 * xref:new-project-wizard.adoc[]
 +
-Ein neues BPM-Anwendungsprojekt erzeugen.
+Ein Spring-Boot-Projekt mit eingebetteter oder externer Engine.
 
 == Designer
 
 [.cards]
 * xref:bpmn-designer.adoc[]
 +
-BPMN-Diagramme in IntelliJ IDEA bearbeiten.
+BPMN-Diagramme mit Token-Simulation und Minimap.
 * xref:dmn-designer.adoc[]
 +
-DRD, Entscheidungstabellen und literale Ausdrücke.
+Entscheidungsanforderungsdiagramme, Entscheidungstabellen und literale Ausdrücke.
 * xref:user-form-designer.adoc[]
 +
-Camunda-Formulare in IntelliJ IDEA bearbeiten.
+Formulare für User Tasks und Start Events.
 
-== Hauptfunktionen
+== Unterstützte Dateien
 
-* Explizite Projektstruktur
-* Navigation zwischen prozessbezogenen Objekten
-* Lokales und entferntes Arbeiten mit Prozessen
-* Intelligente Suche
-* Geschäftsprozess-Modellierer
-* Intelligente Codevervollständigung und Validierungen
-* Generierung von Services und Java Delegates
+[cols="1,2,2", options="header", frame=none, grid=rows]
+|===
+| Typ | Dateien | Wird als Text geöffnet
+
+| BPMN | `.bpmn`, `.bpmn20.xml` | Flowable- und Activiti-Prozesse
+| DMN | `.dmn`, `.dmn.xml` | DMN-Versionen außer 1.3
+| Formulare | JSON `.form` | —
+|===
+
+Camunda-8-Prozesse lassen sich öffnen, der Eigenschaftenbereich zeigt jedoch Camunda-7-Eigenschaften.

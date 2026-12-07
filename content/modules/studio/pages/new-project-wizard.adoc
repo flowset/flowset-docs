@@ -6,7 +6,7 @@ To open the wizard, select *File | New | Project* and choose *Flowset*. After yo
 
 == Basic Settings
 
-image::new-project-wizard.png[New Project wizard, Embedded Engine]
+image::new-project-wizard.png["New Project wizard, Embedded Engine"]
 
 [cols="1,3", options="header", frame=none, grid=rows]
 |===
@@ -57,7 +57,7 @@ Creating the administrator on startup is for development only. In production, ma
 
 == External Engine
 
-image::new-project-wizard-external.png[New Project wizard, External Engine with authentication]
+image::new-project-wizard-external.png["New Project wizard, External Engine with authentication"]
 
 [cols="1,3", options="header", frame=none, grid=rows]
 |===

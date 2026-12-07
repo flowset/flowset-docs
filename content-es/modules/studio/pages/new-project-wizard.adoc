@@ -1,121 +1,87 @@
-= Asistente de nuevo proyecto
+= Asistente para nuevos proyectos
 
-Usa el asistente de proyectos de Flowset para generar un nuevo proyecto de aplicación BPM en IntelliJ IDEA.
+El asistente crea un proyecto Spring Boot con un motor BPM, ya sea embebido en la aplicación o en ejecución por separado. Está disponible en IDE con soporte para Java.
 
-[TIP, caption="Crear un proyecto de aplicación BPM"]
-====
-1. En el menú principal, ve a *File | New | Project*.
-2. En el cuadro de diálogo *New Project*, selecciona *Flowset Project*.
-====
+Para abrir el asistente, selecciona *File | New | Project* y elige *Flowset*. Después de hacer clic en *Create*, el IDE importa el proyecto con Gradle o Maven.
 
-== Configuración básica del proyecto
+== Ajustes básicos
 
-image::new-project-wizard.png[alt="Asistente de nuevo proyecto"]
+image::flowset:studio:new-project-wizard.png["Asistente New Project, Embedded Engine"]
 
-
-[cols="1,3", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| *Project Name:*
-| Especifica un nombre para tu proyecto.
+| Campo | Descripción
 
-| *Project Path:*
-| Especifica la ruta del sistema de archivos de tu proyecto.
+| *Application Type*
+| *Embedded Engine*: el motor se ejecuta dentro de la aplicación. +
+*External Engine*: la aplicación es un cliente de tareas externas de un motor que ya está en ejecución.
 
-| *Build System:*
-| Selecciona el sistema de compilación **Gradle** o **Maven**.
+| *Group*, *Artifact*
+| Paquete base (valor predeterminado: `com.example.workflow`) y nombre del artefacto.
 
-| *Group:*
-| Especifica el identificador único del grupo, preferiblemente un nombre de dominio inverso que controles, p. ej., `com.example`.
+| *JDK*, *Java Version*
+| El JDK del proyecto y el nivel del lenguaje Java: 25, 21 o 17. La lista está limitada por el JDK y la versión del motor seleccionados.
 
-| *Artifact:*
-| Especifica el nombre del artefacto dentro del grupo (normalmente coincide con el nombre del proyecto).
+| *Engine*, *Camunda Version* / *Operaton Version*
+| Camunda 7 u Operaton y su versión. El asistente establece la versión de Spring Boot correspondiente.
 
-| *SDK:*
-| Selecciona el SDK de Java para tu proyecto.
-
-| *Java Version:*
-| Especifica el nivel de lenguaje de Java.
-
-| *Engine:*
-| Selecciona el motor de procesos: **Camunda** u **Operaton**.
-
-| *H2 Database:*
-| Selecciona el tipo de base de datos H2: **On-Disk** (persistente) o **In-Memory** (volátil).
-
-| *Camunda (Operaton) Version:*
-| Selecciona la versión del motor de procesos (para Camunda u Operaton).
-
-| *Admin Username:*
-a|
-Especifica el nombre de usuario para la creación automática del administrador.
-En el primer inicio, Camunda comprueba si existen usuarios con este ID.
-Si no se encuentran, crea una nueva cuenta administrativa.
-
-*Privilegios:*
-
-* Pertenencia al grupo `camunda-admin`
-* Permisos `ALL`
-
-| *Admin Password:*
-| Especifica la contraseña del usuario administrador.
+| *Spring Boot Modules*
+| Starters de Spring Boot: *Security* y *Web*.
 |===
 
 [WARNING]
 ====
-
-La creación automática de usuarios es una función exclusiva para desarrollo. No está pensada para uso en producción. En entornos de producción:
-
-* Crea usuarios mediante LDAP/Keycloak
-* Añade cuentas mediante migraciones de base de datos
-
-*Advertencia de seguridad:* almacenar contraseñas en `application.properties` las expone en el sistema de control de versiones (Git). Usa siempre:
-
-* Archivos `.env`
-* Secretos de Kubernetes
+Con *Security* seleccionado, la configuración de seguridad generada abre todos los endpoints sin autenticación. Configura la autenticación, la autorización y CORS antes de pasar a producción.
 ====
 
+== Motor embebido
 
-== Módulos
-
-[cols="1, 3", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| *REST API*
-| Proporciona acceso a todas las API principales del motor.
-Permite interactuar con el motor mediante solicitudes HTTP.
+| Campo | Descripción
 
-| *Webapps*
-a| Incluye los módulos estándar de Camunda:
+| *H2 Database*
+| *In-memory* (predeterminado) u *On-disk*.
 
-* Cockpit: monitoreo y gestión de los procesos en ejecución
-* Tasklist: interfaz para completar tareas de usuario
-* Admin: interfaz administrativa para la configuración y gestión del sistema
+| *Modules*
+| *REST API*, *Webapps* (Cockpit, Tasklist, Admin), *Spin (XML & JSON)* (Camunda 7.22 y posteriores), *Assert* (bibliotecas de pruebas de procesos).
 
-| *Spin (XML & JSON)*
-| Camunda Spin es una biblioteca de JVM para el procesamiento simplificado de XML y JSON en Java y lenguajes basados en la JVM (p. ej., Groovy, JavaScript).
-Ofrece una API fluida con wrappers ligeros para formatos de datos.
-
-| *Assert*
-a| Incluye bibliotecas de pruebas:
-
-* Camunda Assert: pruebas automatizadas de procesos de negocio
-* JUnit/Mockito: integración con frameworks de pruebas
-
-| *Security*
-| Spring Boot Security proporciona autenticación y autorización para proyectos de Camunda 7.
-Protege el acceso a las interfaces de Cockpit, Tasklist y Admin, garantizando que solo los usuarios autorizados puedan gestionar los procesos.
-
-| *Web*
-a| El módulo Spring Boot Web añade:
-
-* Servidor web embebido (Tomcat por defecto)
-* Spring MVC para la gestión de solicitudes HTTP
-* Compatibilidad con controladores REST y serialización JSON
-
-Se integra automáticamente con `camunda-bpm-spring-boot-starter`.
+| *Admin Username*, *Admin Password*
+| El motor crea esta cuenta de administrador en el primer arranque. Valor predeterminado: `user` / `pass`.
 |===
-
 
 [WARNING]
 ====
-Al añadir Spring Boot Security, la WebSecurityConfiguration predeterminada que se genera abre completamente el acceso a todos los endpoints sin autenticación. Nunca la uses en producción sin modificaciones. Configura siempre las políticas de autenticación, autorización y CORS de acuerdo con los requisitos de seguridad.
+Crear el administrador al arrancar solo es apropiado para desarrollo. En producción, gestiona los usuarios mediante LDAP, Keycloak o soluciones similares.
 ====
+
+== Motor externo
+
+image::flowset:studio:new-project-wizard-external.png["Asistente New Project, External Engine con autenticación"]
+
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Campo | Descripción
+
+| *URL*
+| Dirección del motor. Valor predeterminado: `http://localhost:8080`.
+
+| *Enable Authentication*, *Authentication type*
+| *Basic*: *Login* y *Password*. *Bearer Token*: el token.
+|===
+
+== Proyecto generado
+
+* Motor embebido: un proceso de ejemplo con un Java delegate. Motor externo: un controlador (handler) de tareas externas.
+* Una clase `WorkflowTest` con una prueba del proceso.
+* Las contraseñas y los tokens introducidos en el asistente se guardan en el archivo `.env` de la raíz del proyecto. El archivo figura en `.gitignore`; `application.properties` lo importa.
+
+El asistente no crea una configuración de ejecución. Para iniciar la aplicación, haz clic en el icono de ejecución junto al método `main` de la clase de la aplicación.
+
+[[deploy]]
+== Despliegue de modelos
+
+* Motor embebido: al arrancar, la aplicación despliega los archivos `.bpmn`, `.dmn` y `.form` de `src/main/resources`. Esto se define con `auto-deployment-enabled` y `deployment-resource-pattern` en `application.properties`. Los archivos con las extensiones `.bpmn20.xml` y `.dmn.xml` no están incluidos en el patrón: añádelos si usas estas extensiones.
+* Motor externo: la aplicación no despliega modelos. Despliégalos tú mismo en el motor, por ejemplo desde xref:control:deploy-process.adoc[Flowset Control] o mediante la API REST del motor.
+
+Consulta xref:ROOT:quick-start.adoc[] para ver un recorrido completo con un proyecto generado.

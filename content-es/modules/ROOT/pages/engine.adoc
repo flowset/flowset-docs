@@ -42,7 +42,7 @@ Flowset es partner de Operaton y ofrece soporte comercial para el motor: ayuda c
 | xref:control:connecting-engine.adoc[]
 
 | Studio
-| Crea aplicaciones Spring Boot con motor embebido en IntelliJ IDEA. Modela diagramas BPMN y DMN y formularios para el motor y genera el código de delegados.
+| Edita diagramas BPMN y DMN y formularios en IntelliJ IDEA y otros IDE basados en IntelliJ. En los IDE con soporte para Java, crea aplicaciones Spring Boot con motor embebido o externo.
 | xref:studio:new-project-wizard.adoc[]
 
 | Tasklist

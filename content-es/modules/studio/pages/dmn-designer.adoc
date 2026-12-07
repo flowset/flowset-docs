@@ -1,133 +1,131 @@
 = Diseñador de DMN
+:experimental:
 
-Usa el Diseñador de DMN de Flowset para editar diagramas de requisitos de decisión (DRD), tablas de decisión y expresiones literales en IntelliJ IDEA. El Diseñador de DMN se abre cuando abres un archivo .dmn existente. Si creas una nueva tabla de decisión con Flowset Studio, se abre automáticamente en el Diseñador.
+El diseñador de DMN es un editor basado en dmn-js para diagramas de requisitos de decisión (DRD), tablas de decisión y expresiones literales. Abre archivos `.dmn` y `.dmn.xml`.
 
+[[create]]
+== Creación de una tabla de decisión
+
+Haz clic con el botón derecho en una carpeta de la ventana de herramientas *Project* y selecciona *New | Flowset | Blank DMN table*. Campos del cuadro de diálogo:
+
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Campo | Descripción
+
+| *Table ID*
+| El motor evalúa la decisión mediante este ID.
+
+| *History time to live*
+| Cuántos días conserva el motor el historial. Valor predeterminado: 180.
+
+| *Source root*, *Directory*
+| Dónde crear el archivo. El botón de la derecha abre un selector de carpetas. Las carpetas fuera de las raíces de código fuente no se aceptan.
+
+| *Version tag* (_Additional_)
+| Etiqueta de versión. Valor predeterminado: `1.0.0`.
+|===
+
+image::flowset:studio:new-dmn-dialog.png[Cuadro de diálogo de nueva tabla DMN]
+
+*DMN table from file* copia un archivo `.dmn` o `.dmn.xml` existente a la carpeta seleccionada. Solo se aceptan archivos DMN 1.3.
+
+Las reglas de los ID y los conflictos de nombres de archivo son los mismos que para los diagramas BPMN. Consulta xref:bpmn-designer.adoc#create[Creación de un diagrama].
+
+[[views]]
+== Modos de vista
+
+Los modos de vista funcionan como en el diseñador de BPMN, con el XML de DMN. Consulta xref:bpmn-designer.adoc#views[Modos de vista].
+
+[[drd]]
 == Editor de DRD
 
-El editor de DRD permite crear diagramas directamente en el IDE.
-
-image::drd-editor-interface.png[]
-
-La interfaz del editor de DRD consta de:
+image::flowset:studio:drd-editor-interface.png[Editor de DRD]
 
 [cols="3,1,11", frame=none, grid=rows]
 |===
-| *Lienzo*
-|
-| Espacio de trabajo para crear un DRD.
-| *Acciones de DMN*
+| *Paleta*
 | (1)
-| Panel de acciones disponibles para el DRD.
-| *Paleta de componentes*
+| *Hand*, *Lasso*, *Decision*, *Input Data*, *Knowledge Source*, *Business Knowledge Model*, *Text Annotation*.
+
+| *Lienzo*
 | (2)
-| La paleta de componentes proporciona un conjunto completo de elementos para crear el diagrama.
-| *Modos del editor*
+| El diagrama.
+
+| *Barra de herramientas*
 | (3)
-| Panel para seleccionar el modo de visualización. Hay tres modos disponibles: solo XML, XML y diagrama, o solo diagrama.
-| *Inspector de DMN*
+| *Properties Panel* y los botones de modo de vista.
+
+| *Panel de propiedades*
 | (4)
-| El panel del inspector muestra los atributos del elemento seleccionado y permite editarlos.
-| *Botón de visibilidad*
-| (5)
-| Control para mostrar u ocultar el inspector.
+| Propiedades del elemento seleccionado.
 |===
 
-=== Operaciones básicas
+Para ampliar o reducir, usa kbd:[Ctrl] (kbd:[⌘] en macOS) + rueda del ratón o el gesto de pellizcar. Para buscar un elemento por nombre o ID, pulsa kbd:[Ctrl+F] (kbd:[⌘F] en macOS) con el foco en el lienzo.
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Añadir elemento*
-| Arrastra un nuevo elemento desde la Paleta de componentes al lienzo.
-| *Seleccionar un elemento*
-| Haz clic en el elemento.
-| *Cambiar el tipo de elemento*
-| Selecciona el elemento en el lienzo y haz clic en el icono de llave inglesa.
-| *Añadir un nuevo Input Data*
-| Haz clic en la herramienta Input Data de la paleta y luego haz clic en el lienzo.
-| *Conectar dos elementos*
-| Haz clic en el elemento de origen, selecciona una herramienta de flecha y suelta la flecha sobre un elemento de destino.
-| *Mover un elemento*
-| Haz clic y arrastra el elemento a una nueva ubicación en el lienzo.
-| *Eliminar un elemento*
-| Selecciona el elemento y pulsa la tecla Supr o haz clic en el icono de papelera.
-| *Abrir el editor de tablas de decisión*
-| Haz clic en el icono azul situado en la esquina superior izquierda del elemento.
-|====
-
-
-== Editor de tablas de decisión
-
-El editor de tablas de decisión te permite trabajar con tablas de decisión directamente en el IDE. Su interfaz es similar a la del editor de DRD.
-
-image::dmn-table-editor-interface.png[]
-
-=== Operaciones básicas
-
-[cols="1,3", frame="none", grid="rows"]
+[cols="1,2", options="header", frame=none, grid=rows]
 |===
-| *Añadir una nueva regla (fila)*
-| Haz clic en el botón Más (+) situado en la esquina inferior izquierda de la tabla.
-| *Insertar una regla encima*
-| Haz clic con el botón derecho en el número de una regla y selecciona _Add rule above_.
-| *Insertar una regla debajo*
-| Haz clic con el botón derecho en el número de una regla y selecciona _Add rule below_.
-| *Eliminar una regla*
-| Haz clic con el botón derecho en el número de la regla y selecciona _Remove rule_.
-| *Añadir un nuevo input/output*
-| Haz clic en el botón Más (+) del encabezado de la columna _Input_ u _Output_.
-| *Eliminar un input/output*
-| Haz clic con el botón derecho en el encabezado de la columna correspondiente y selecciona _Remove input column_.
-| *Editar una celda*
-| Haz doble clic en la celda o selecciónala y comienza a escribir.
-| *Aplicar los cambios en una celda*
-| Presiona Enter o haz clic fuera de la celda.
-| *Cambiar el nombre de un input/output*
-| Haz doble clic en el nombre del encabezado de la columna
-| *Cambiar la hit policy*
-| Haz clic en el indicador de hit policy (p. ej., `UNIQUE`, `FIRST`) situado en la esquina superior izquierda de la tabla y selecciona una nueva política de la lista desplegable.
-| *Navegar entre celdas*
-| Pulsa Tab para pasar a la siguiente celda, Shift+Tab para volver a la celda anterior.
+| Acción | Cómo
+
+| *Añadir un elemento*
+| Arrástralo de la paleta al lienzo.
+
+| *Conectar elementos*
+| Selecciona el origen, arrastra la flecha desde el context pad y suéltala sobre el destino.
+
+| *Añadir un elemento conectado*
+| Selecciona un elemento y haz clic en una forma del context pad situado junto a él.
+
+| *Cambiar el tipo de decisión*
+| Haz clic en la llave inglesa del context pad y selecciona *Empty* o *Literal expression*.
+
+| *Abrir la tabla de decisión*
+| Haz clic en el icono de la esquina superior izquierda de la decisión.
+
+| *Abrir un modelo de conocimiento de negocio*
+| Haz clic en el icono `{}` de la esquina superior izquierda del modelo de conocimiento de negocio. El editor muestra su función: el tipo, los parámetros, el cuerpo y la variable de resultado. *View DRD* vuelve al diagrama.
+
+| *Eliminar*
+| Haz clic en la papelera del context pad.
 |===
 
+[[decision-table]]
+== Tabla de decisión
 
-== Editor de expresiones literales
+image::flowset:studio:dmn-table-editor-interface.png[Tabla de decisión]
 
-El editor de expresiones literales permite trabajar con expresiones literales directamente en el IDE. Su interfaz es similar a la de los editores de DRD y de tablas de decisión.
+Un archivo con una sola decisión se abre en la tabla. *View DRD*, encima de la tabla, vuelve al diagrama.
 
-image::literal-expression-editor-interface.png[]
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Acción | Cómo
 
-=== Operaciones básicas
+| *Política de aciertos*
+| La lista junto al nombre de la decisión.
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Acceder al editor*
-| En la vista del diagrama de requisitos de decisión (DRD), haz clic en el icono azul de un elemento de decisión que se haya convertido en una expresión literal.
-| *Editar la expresión*
-| Haz clic dentro del editor de expresiones y escribe la lógica de la expresión.
-| *Definir o editar el nombre de la variable*
-| Edita el atributo `name` del elemento `variable` mediante el campo _Variable name_.
-| *Definir o editar el tipo de la variable*
-| Especifica el atributo `typeRef` del elemento `variable` (p. ej., `string`, `number`) mediante la lista desplegable _Variable type_.
-|====
+| *Añadir una regla al final*
+| Haz clic en *{plus}* debajo de la última fila.
 
-== Despliegue
+| *Añadir, copiar o eliminar una regla*
+| Haz clic con el botón derecho en la regla.
 
-El editor de DMN permite desplegar el modelo DMN en un motor Camunda/Operaton remoto.
-Para abrir el asistente de despliegue, haz clic en el icono del cohete en la barra de herramientas del editor (panel DMN Actions).
-Se requiere una conexión a un motor externo configurada correctamente.
+| *Añadir una entrada o una salida*
+| Haz clic en *{plus}* en el borde del encabezado de una columna.
 
-image::dmn-deployment-wizard.png[width=80%]
+| *Añadir, copiar o eliminar una columna*
+| Haz clic con el botón derecho en el encabezado de la columna.
 
-[cols="1,3", frame=none, grid=rows]
-|====
-| *Deployment name*
-| Un nombre único para identificar el paquete de despliegue. Permite encontrar y administrar fácilmente una versión específica del recurso en el sistema.
-| *Enable duplicate filtering*
-| Filtrado a nivel de archivo individual. Omite el redespliegue de recursos sin cambios dentro de un despliegue. Ahorra espacio en la base de datos al evitar la creación de duplicados.
-| *Deploy changed only*
-| Filtrado a nivel de todo el paquete de despliegue. Si ningún archivo del despliegue ha cambiado, la operación se ignora por completo. Garantiza la idempotencia y evita la creación innecesaria de versiones del recurso.
-| *Deployment source*
-| El origen desde el que se inició el despliegue (p. ej., 'Flowset Studio'). Se utiliza para auditoría y seguimiento del origen de los despliegues.
-| *Tenant ID*
-| El identificador de tenant para una arquitectura multitenant. Permite aislar procesos y datos de diferentes clientes o departamentos dentro de un único clúster de Camunda.
-|====
+| *Mover una columna*
+| Arrastra el tirador situado encima del encabezado.
+
+| *Describir una celda*
+| Haz clic con el botón derecho en la celda y selecciona *Add cell description*.
+|===
+
+[[literal-expression]]
+== Expresión literal
+
+image::flowset:studio:literal-expression-editor-interface.png[Expresión literal]
+
+Para convertir una decisión en una expresión literal, haz clic en la llave inglesa de su context pad en el DRD y selecciona *Literal expression*. La decisión permanece en el DRD; haz clic en su icono `{}` para abrir el editor.
+
+El editor contiene la expresión, *Variable name* y *Variable type*. *View DRD* vuelve al diagrama.
