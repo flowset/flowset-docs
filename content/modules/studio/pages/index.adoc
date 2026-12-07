@@ -1,39 +1,42 @@
 = Flowset Studio
 :navtitle: Studio
 :page-layout: module-home
-:description: Flowset Studio allows developers to leverage the Java and Spring Boot ecosystem for development of enterprise applications following BPMN approach. Flowset Studio provides developers with an all-in-one tool from modeling to deployment.
+:description: Flowset Studio adds the bpmn.io editors for BPMN diagrams, DMN decisions, and forms to IntelliJ IDEA and other IntelliJ-based IDEs. It supports Camunda 7, Operaton, and compatible engines.
 :page-hero-primary: setup.adoc|Install the plugin
-:page-hero-secondary: new-project-wizard.adoc|Create a project
+:page-hero-secondary: bpmn-designer.adoc|Create a BPMN diagram
 
-== Getting started
+== Getting Started
 
 [.cards]
 * xref:setup.adoc[]
 +
-Install the Flowset Studio plugin in IntelliJ IDEA.
+Requirements, installation, updating from 2026.0.1, and settings.
 * xref:new-project-wizard.adoc[]
 +
-Generate a new BPM application project.
+A Spring Boot project with an embedded or external engine.
 
 == Designers
 
 [.cards]
 * xref:bpmn-designer.adoc[]
 +
-Edit BPMN diagrams in IntelliJ IDEA.
+BPMN diagrams, with token simulation and a minimap.
 * xref:dmn-designer.adoc[]
 +
-Decision requirements diagrams, decision tables and literal expressions.
+Decision requirements diagrams, decision tables, and literal expressions.
 * xref:user-form-designer.adoc[]
 +
-Edit Camunda Forms in IntelliJ IDEA.
+Forms for user tasks and start events.
 
-== Key features
+== Supported Files
 
-* Explicit project structure
-* Navigation between process-related objects
-* Working with processes locally and remotely
-* Smart search
-* Business process modeler
-* Smart code completion and validations
-* Services and Java delegates generation
+[cols="1,2,2", options="header", frame=none, grid=rows]
+|===
+| Type | Files | Opens as text
+
+| BPMN | `.bpmn`, `.bpmn20.xml` | Flowable and Activiti processes
+| DMN | `.dmn`, `.dmn.xml` | DMN versions other than 1.3
+| Forms | JSON `.form` | —
+|===
+
+Camunda 8 processes open, but the properties panel shows Camunda 7 properties.

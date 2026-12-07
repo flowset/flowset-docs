@@ -1,121 +1,87 @@
-= New project wizard
+= New Project Wizard
 
-Use the Flowset project wizard to generate a new BPM-application project in IntelliJ IDEA.
+The wizard creates a Spring Boot project with a BPM engine: embedded in the application or running separately. It is available in IDEs with Java support.
 
-[TIP, caption="Create BPM-application project"]
-====
-1. In the main menu, go to *File | New | Project*.
-2. In the *New Project* dialog, select *Flowset Project*.
-====
+To open the wizard, select *File | New | Project* and choose *Flowset*. After you click *Create*, the IDE imports the project with Gradle or Maven.
 
-== Basic project configuration
+== Basic Settings
 
-image::new-project-wizard.png[alt="New project wizard"]
+image::new-project-wizard.png[New Project wizard, Embedded Engine]
 
-
-[cols="1,3", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| *Project Name:*
-| Specify a name for your project.
+| Field | Description
 
-| *Project Path:*
-| Specify the filesystem path for your project.
+| *Application Type*
+| *Embedded Engine*: the engine runs inside the application. +
+*External Engine*: the application is an external task client of an engine that is already running.
 
-| *Build System:*
-| Select **Gradle** or **Maven** build system.
+| *Group*, *Artifact*
+| Base package (default: `com.example.workflow`) and artifact name.
 
-| *Group:*
-| Specify the unique group identifier (preferably reverse domain name you control, e.g., `com.example`).
+| *JDK*, *Java Version*
+| The project JDK and the Java language level: 25, 21, or 17. The list is limited by the selected JDK and engine version.
 
-| *Artifact:*
-| Specify the artifact name within the group (typically matches project name).
+| *Engine*, *Camunda Version* / *Operaton Version*
+| Camunda 7 or Operaton, and its version. The wizard sets the matching Spring Boot version.
 
-| *SDK:*
-| Select Java SDK for the project.
-
-| *Java Version:*
-| Specify Java language level.
-
-| *Engine:*
-| Select process engine: **Camunda** or **Operaton**.
-
-| *H2 Database:*
-| Select H2 database type: **On-Disk** (persistent) or **In-Memory** (volatile).
-
-| *Camunda (Operaton) Version:*
-| Select process engine version (for Camunda or Operaton).
-
-| *Admin Username:*
-a|
-Specify username for automatic admin creation.
-On first startup, Camunda checks for existing users with this ID.
-If not found, creates a new administrative account.
-
-*Privileges:*
-
-* Membership in `camunda-admin` group
-* `ALL` permissions
-
-| *Admin Password:*
-| Specify password for the admin user.
+| *Spring Boot Modules*
+| Spring Boot starters: *Security* and *Web*.
 |===
 
 [WARNING]
 ====
-
-Auto-creating users is a development-only feature. Not for Production Use! In production environments:
-
-* Create users via LDAP/Keycloak
-* Add accounts through database migrations
-
-*Security Vulnerability Warning:* storing passwords in `application.properties` exposes them in version control (Git). Always use:
-
-* `.env` files
-* Kubernetes secrets
+With *Security* selected, the generated security configuration opens all endpoints without authentication. Configure authentication, authorization, and CORS before production use.
 ====
 
+== Embedded Engine
 
-== Modules
-
-[cols="1, 3", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| *REST API*
-| Provides access to all relevant engine interfaces.
-Enables interaction with the engine via HTTP requests.
+| Field | Description
 
-| *Webapps*
-a| Includes standard Camunda modules:
+| *H2 Database*
+| *In-memory* (default) or *On-disk*.
 
-* Cockpit - monitoring and management of running processes
-* Tasklist - interface for user task completion
-* Admin - administrative interface for system configuration and management
+| *Modules*
+| *REST API*, *Webapps* (Cockpit, Tasklist, Admin), *Spin (XML & JSON)* (Camunda 7.22 and later), *Assert* (process test libraries).
 
-| *Spin (XML & JSON)*
-| Camunda Spin is a JVM library for simplified XML and JSON processing in Java and JVM-based languages (e.g., Groovy, JavaScript).
-Offers a fluent API with lightweight data format wrappers.
-
-| *Assert*
-a| Includes testing libraries:
-
-* Camunda Assert - automated business process testing
-* JUnit/Mockito - integration with testing frameworks
-
-| *Security*
-| Spring Boot Security provides authentication and authorization for Camunda 7 projects.
-Secures access to Cockpit, Tasklist, and Admin interfaces, ensuring only authorized users can manage processes.
-
-| *Web*
-a| The Spring Boot Web module adds:
-
-* Embedded web server (Tomcat by default)
-* Spring MVC for HTTP request handling
-* REST controller support and JSON serialization
-
-Automatically integrates with camunda-bpm-spring-boot-starter.
+| *Admin Username*, *Admin Password*
+| The engine creates this administrator account on the first start. Default: `user` / `pass`.
 |===
-
 
 [WARNING]
 ====
-When adding Spring Boot Security, the generated default WebSecurityConfiguration fully opens access to all endpoints without authentication. Never use it in production without modifications. Always configure authentication, authorization, and CORS policies according to security requirements.
+Creating the administrator on startup is for development only. In production, manage users through LDAP, Keycloak, or similar.
 ====
+
+== External Engine
+
+image::new-project-wizard-external.png[New Project wizard, External Engine with authentication]
+
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Field | Description
+
+| *URL*
+| Address of the engine. Default: `http://localhost:8080`.
+
+| *Enable Authentication*, *Authentication type*
+| *Basic*: *Login* and *Password*. *Bearer Token*: the token.
+|===
+
+== Generated Project
+
+* Embedded engine: a sample process with a Java delegate. External engine: an external task handler.
+* A `WorkflowTest` class with a process test.
+* Passwords and tokens entered in the wizard are saved to the `.env` file in the project root. The file is listed in `.gitignore`; `application.properties` imports it.
+
+The wizard does not create a run configuration. To start the application, click the run icon next to the `main` method of the application class.
+
+[[deploy]]
+== Deploying Models
+
+* Embedded engine: on start, the application deploys the `.bpmn`, `.dmn`, and `.form` files from `src/main/resources`. This is set by `auto-deployment-enabled` and `deployment-resource-pattern` in `application.properties`. Files with the `.bpmn20.xml` and `.dmn.xml` extensions are not in the pattern: add them if you use these extensions.
+* External engine: the application does not deploy models. Deploy them to the engine yourself, for example from xref:control:deploy-process.adoc[Flowset Control] or through the engine REST API.
+
+See xref:ROOT:quick-start.adoc[] for a walkthrough with a generated project.

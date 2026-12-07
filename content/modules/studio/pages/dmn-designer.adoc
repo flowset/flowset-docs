@@ -1,133 +1,131 @@
 = DMN Designer
+:experimental:
 
-Use the Flowset DMN Designer to edit decision requirements diagrams (DRD), decision tables and literal expressions in IntelliJ IDEA. The DMN Designer will appear when you open an existing .dmn file. If you create a new decision table via Flowset Studio, it will open automatically in the Designer.
+The DMN Designer is a dmn-js editor for decision requirements diagrams (DRD), decision tables, and literal expressions. It opens `.dmn` and `.dmn.xml` files.
 
+[[create]]
+== Creating a Decision Table
+
+Right-click a folder in the *Project* tool window and select *New | Flowset | Blank DMN table*. The dialog fields:
+
+[cols="1,3", options="header", frame=none, grid=rows]
+|===
+| Field | Description
+
+| *Table ID*
+| The engine evaluates the decision by this ID.
+
+| *History time to live*
+| How many days the engine keeps the history. Default: 180.
+
+| *Source root*, *Directory*
+| Where to create the file. The button on the right opens a folder picker. Folders outside the source roots are rejected.
+
+| *Version tag* (_Additional_)
+| Version label. Default: `1.0.0`.
+|===
+
+image::new-dmn-dialog.png[New DMN table dialog]
+
+*DMN table from file* copies an existing `.dmn` or `.dmn.xml` file to the selected folder. Only DMN 1.3 files are accepted.
+
+ID rules and file name conflicts are the same as for BPMN diagrams. See xref:bpmn-designer.adoc#create[Creating a Diagram].
+
+[[views]]
+== View Modes
+
+The view modes work as in the BPMN Designer, with the DMN XML. See xref:bpmn-designer.adoc#views[View Modes].
+
+[[drd]]
 == DRD Editor
 
-The DRD editor allows building diagrams directly in the IDE.
-
-image::drd-editor-interface.png[]
-
-The DRD editor interface consists of:
+image::drd-editor-interface.png[DRD editor]
 
 [cols="3,1,11", frame=none, grid=rows]
 |===
-| *Canvas*
-|
-| Workspace for creating a DRD.
-| *DMN Actions*
+| *Palette*
 | (1)
-| Panel of available actions for the DRD.
-| *Components Palette*
+| *Hand*, *Lasso*, *Decision*, *Input Data*, *Knowledge Source*, *Business Knowledge Model*, *Text Annotation*.
+
+| *Canvas*
 | (2)
-| The Components Palette provides a complete set of elements for building diagram.
-| *Editor Modes*
+| The diagram.
+
+| *Toolbar*
 | (3)
-| Panel for selecting the view mode. Three view modes are available: XML only, XML and diagram, diagram only.
-| *DMN Inspector*
+| *Properties Panel* and the view mode buttons.
+
+| *Properties panel*
 | (4)
-| The inspector panel displays the attributes of the selected element and allows editing them.
-| *Visibility Button*
-| (5)
-| Visibility toggle for the inspector.
+| Properties of the selected element.
 |===
 
-=== Basic Operations
+To zoom, use kbd:[Ctrl] (kbd:[⌘] on macOS) + mouse wheel or a pinch. To find an element by name or ID, press kbd:[Ctrl+F] (kbd:[⌘F] on macOS) with the canvas focused.
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Add Element*
-| Drag and drop a new element from the Components Palette to the Canvas.
-| *Select an element*
-| Click on the element.
-| *Change element type*
-| Select the element on the Canvas and click the wrench icon.
-| *Add a new Input Data*
-| Click the Input Data tool in the palette and then click on the canvas.
-| *Connect two elements*
-| Click on source element, select an arrow tool, and drop arrow onto a target element.
-| *Move an element*
-| Click and drag the element to a new location on the canvas.
-| *Delete an element*
-| Select the element and press the Delete key or click the trash can icon.
-| *Open the Decision Table Editor*
-| Click on blue icon in top left corner of element.
-|====
-
-
-== Decision Table Editor
-
-The decision table editor enables you to work with decision tables directly in the IDE. Its interface is similar to that of the DRD editor.
-
-image::dmn-table-editor-interface.png[]
-
-=== Basic Operations
-
-[cols="1,3", frame="none", grid="rows"]
+[cols="1,2", options="header", frame=none, grid=rows]
 |===
-| *Add a new Rule (row)*
-| Click the Plus (+) button at the bottom-left of the table.
-| *Insert a Rule above*
-| Right-click a rule number and select _Add rule above_.
-| *Insert a Rule below*
-| Right-click a rule number and select _Add rule below_.
-| *Delete a Rule*
-| Right-click the rule number and select _Remove rule_.
-| *Add a new Input/Output*
-| Click the Plus (+) button in the _Input_ or _Output_ column header.
-| *Delete an Input/Output*
-| Right-click in the respective column header and select _Remove input column_.
-| *Edit a cell*
-| Double-click the cell or select it and start typing.
-| *Apply changes in a cell*
-| Press Enter or click outside the cell.
-| *Rename an Input/Output*
-| Double-click the name in the column header
-| *Change the Hit Policy*
-| Click the hit policy indicator (e.g., `UNIQUE`, `FIRST`) in the top-left corner of the table and select a new policy from the dropdown.
-| *Navigate between cells*
-| Press Tab to move to the next cell, Shift+Tab to move to the previous cell.
+| Action | How
+
+| *Add an element*
+| Drag it from the palette to the canvas.
+
+| *Connect elements*
+| Select the source, drag the arrow from the context pad, and release it on the target.
+
+| *Add a connected element*
+| Select an element and click a shape in the context pad next to it.
+
+| *Change the decision type*
+| Click the wrench in the context pad and select *Empty* or *Literal expression*.
+
+| *Open the decision table*
+| Click the icon in the top left corner of the decision.
+
+| *Open a business knowledge model*
+| Click the `{}` icon in the top left corner of the business knowledge model. The editor shows its function: the kind, the parameters, the body, and the result variable. *View DRD* returns to the diagram.
+
+| *Delete*
+| Click the trash can in the context pad.
 |===
 
+[[decision-table]]
+== Decision Table
 
-== Literal Expression Editor
+image::dmn-table-editor-interface.png[Decision table]
 
-The Literal Expression editor enables you to work with literal expressions directly in the IDE. Its interface is similar to that of the DRD and decision table editor.
+A file with a single decision opens in the table. *View DRD* above the table returns to the diagram.
 
-image::literal-expression-editor-interface.png[]
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Action | How
 
-=== Basic Operations
+| *Hit policy*
+| The list next to the decision name.
 
-[cols="1,3", frame="none", grid="rows"]
-|====
-| *Access the Editor*
-| In the Decision Requirements Diagram (DRD) view, click the blue icon on a decision element that has been morphed into a literal expression.
-| *Edit the Expression*
-| Click inside the expression editor and type the logic.
-| *Define/Edit Variable Name*
-| Edit the `name` attribute on the `variable` element via the Variable name field.
-| *Define/Edit Variable Type*
-| Specify the `type Ref` attribute of the `variable` element (e.g. `string`, `number`) using the 'Variable type' drop-down list.
-|====
+| *Add a rule at the end*
+| Click *{plus}* under the last row.
 
-== Deployment
+| *Add, copy, or remove a rule*
+| Right-click the rule.
 
-The DMN Editor allows deploying the DMN to a remote Camunda/Operaton engine.
-To invoke the deployment wizard, click the rocket icon in the Editor Toolbar (DMN Actions panel).
-A correctly configured connection to an external engine is required.
+| *Add an input or output*
+| Click *{plus}* at the edge of a column header.
 
-image::dmn-deployment-wizard.png[width=80%]
+| *Add, copy, or remove a column*
+| Right-click the column header.
 
-[cols="1,3", frame=none, grid=rows]
-|====
-| *Deployment name*
-| A unique name for identifying the deployment package. Allows easy finding and administration of a specific process version in the system.
-| *Enable duplicate filtering*
-| Filtering at the individual file level. Skips redeployment of unchanged resources (e.g., BPMN diagrams) within a deployment. Saves database space by preventing duplicate creation.
-| *Deploy changed only*
-| Filtering at the entire deployment package level. If no file in the deployment has changed, the operation is entirely ignored. Ensures idempotence, excluding unnecessary process version creations.
-| *Deployment source*
-| The source from which the deployment was initiated (e.g., 'Flowset Studio'). Used for auditing and tracking deployment origins.
-| *Tenant ID*
-| The tenant identifier for a multi-tenant architecture. Allows isolating processes and data for different clients or departments within a single Camunda cluster.
-|====
+| *Move a column*
+| Drag the handle above the header.
+
+| *Describe a cell*
+| Right-click the cell and select *Add cell description*.
+|===
+
+[[literal-expression]]
+== Literal Expression
+
+image::literal-expression-editor-interface.png[Literal expression]
+
+To turn a decision into a literal expression, click the wrench in its context pad on the DRD and select *Literal expression*. The decision stays on the DRD; click the `{}` icon on it to open the editor.
+
+The editor contains the expression, *Variable name*, and *Variable type*. *View DRD* returns to the diagram.

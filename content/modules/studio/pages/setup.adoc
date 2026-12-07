@@ -1,30 +1,93 @@
 [[setup-flowset-studio]]
 = Setup
 
+The plugin is called *Flowset | BPM Studio*.
+
+[[requirements]]
+== Requirements
+
+* An IntelliJ Platform IDE, version 2026.1, 2026.2, or 2026.3, such as IntelliJ IDEA, PyCharm, or WebStorm.
+* The bundled *Web Browser (JCEF)* plugin must be enabled. The editors run in it; without it, model files open as text.
+* The xref:new-project-wizard.adoc[] is available only in IDEs with Java support.
+
 [[install-intellij]]
-== Installation in IntelliJ IDEA
+== Installing from Marketplace
 
-The **Flowset Studio** plugin extends the functionality of IntelliJ IDEA by adding support for developing and testing BPM processes.
-
-=== Method 1 (recommended): installation via the marketplace
-
-. Open IntelliJ IDEA.
-. Go to the menu: `IntelliJ IDEA → Settings → Plugins`.
+. Open *Settings | Plugins*.
 +
-image::studio-settings.png[Studio settings]
-. Switch to the *Marketplace* tab and enter into the search field: `Flowset`.
+image::studio-settings.png[Settings | Plugins]
+. On the *Marketplace* tab, search for `Flowset`.
 +
 image::marketplace-search.png[Searching for the Flowset plugin]
-. Click *Install* to install the plugin.
-. Restart IntelliJ IDEA to activate it.
+. Click *Install*. Restart the IDE if prompted.
 
-=== Method 2: manual installation
+== Installing from Disk
 
-. Download the plugin archive from the provided https://flowset.io/downloads#studio[link].
-. In IntelliJ IDEA, open the menu: `Settings → Plugins → ⚙️ → Install Plugin from Disk`.
+. Download the archive for your IDE version from https://flowset.io/downloads#studio[flowset.io^]:
 +
-image::install-from-disk.png[Installing the plugin from an archive]
-. Select the downloaded plugin archive.
-. Confirm the installation and restart the IDE.
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| IDE | Archive
 
-After successful installation, an **Flowset Studio** section will appear in the IDE, from which you can create, edit, and run processes.
+| 2026.3.x | `flowset-studio-<version>-263.zip`
+| 2026.2.x | `flowset-studio-<version>-262.zip`
+| 2026.1.x | `flowset-studio-<version>-261.zip`
+|===
+. Open *Settings | Plugins*, click ⚙ and select *Install Plugin from Disk*.
++
+image::install-from-disk.png[Installing the plugin from disk]
+. Select the archive. Restart the IDE if prompted.
+
+== Updating from 2026.0.1
+
+Version 2026.1 installs over 2026.0.1 as a regular update.
+
+* Reassign shortcuts for plugin actions in *Settings | Keymap*.
+* Replace the plugin's own run configurations with standard *Application* configurations.
+
+[NOTE, caption="Removed in 2026.1"]
+====
+Version 2026.1 removes the inspector and Flowset Explorer, engine connections and deployment, drafts and BPM archives, code generation, BPM navigation and inspections, Gradle and Maven dependency management, migration to Operaton, and Flowable integration.
+If you need any of these features, or you use IDE 2025.2–2025.3, stay on 2026.0.1.
+
+To deploy models without the plugin, see xref:new-project-wizard.adoc#deploy[Deploying Models].
+====
+
+[[jmix]]
+== Jmix Studio
+
+Flowset Studio and Jmix Studio can be installed in the same IDE. They share the BPMN and form files as follows:
+
+* In a module with Jmix BPM, the Jmix Studio designers open forms and processes that use the Jmix BPM namespace. *New | Flowset* has no process and form items in these modules. Camunda 7 and Operaton processes and DMN files open in Flowset Studio.
+* Outside Jmix BPM modules, Flowset Studio opens all supported files.
+
+[[welcome]]
+== Welcome Page
+
+After installation, the plugin opens the *Welcome* tab once. To open it again, select *Help | Flowset Welcome*. Click *Copy* on the tab to copy the plugin and IDE versions for a support request.
+
+[[settings]]
+== Settings
+
+Open *Settings | Languages & Frameworks | Flowset*:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Setting | Description
+
+| *Editor zoom*
+| Default zoom of the editors.
+
+| *Show the minimap in BPMN editors*
+| Shows the minimap in the xref:bpmn-designer.adoc[]. The *Minimap* toolbar button changes the same setting.
+
+| *Send anonymous usage statistics*
+| Enabled by default. See <<statistics>>.
+|===
+
+[[statistics]]
+== Usage Statistics and Error Reports
+
+Studio sends anonymous usage statistics. Project code and file contents are never sent. To turn statistics off, clear *Send anonymous usage statistics* in <<settings>>.
+
+If the plugin fails, the IDE shows an error notification. To send a report, open the error and click *Report to Flowset Studio team*. The report contains the stack trace, your comment, the plugin, IDE, OS, and Java versions, and an anonymous installation ID.
