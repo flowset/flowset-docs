@@ -10,12 +10,12 @@
 [.cards]
 * xref:setup.adoc[]
 +
-Requirements, installation, updating from 2026.0.1, and settings.
+Requirements, installation, and updating from 2026.0.1.
 * xref:new-project-wizard.adoc[]
 +
 A Spring Boot project with an embedded or external engine.
 
-== Designers
+== Editors
 
 [.cards]
 * xref:bpmn-designer.adoc[]
@@ -28,15 +28,27 @@ Decision requirements diagrams, decision tables, and literal expressions.
 +
 Forms for user tasks and start events.
 
+== Reference
+
+[.cards]
+* xref:settings.adoc[]
++
+Editor zoom, the minimap, and the Welcome page.
+* xref:shortcuts.adoc[]
++
+Keys of the BPMN and DMN editors.
+* xref:troubleshooting.adoc[]
++
+An editor does not open or stops responding.
+
+[[supported-files]]
 == Supported Files
 
-[cols="1,2,2", options="header", frame=none, grid=rows]
+[cols="1,3", options="header", frame=none, grid=rows]
 |===
-| Type | Files | Opens as text
+| Type | Files
 
-| BPMN | `.bpmn`, `.bpmn20.xml` | Flowable and Activiti processes
-| DMN | `.dmn`, `.dmn.xml` | DMN versions other than 1.3
-| Forms | JSON `.form` | —
+| BPMN | `.bpmn`, `.bpmn20.xml`
+| DMN | `.dmn`, `.dmn.xml` (DMN 1.3)
+| Forms | JSON `.form`
 |===
-
-Camunda 8 processes open, but the properties panel shows Camunda 7 properties.

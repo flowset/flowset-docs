@@ -1,6 +1,8 @@
 = Asistente para nuevos proyectos
 
-El asistente crea un proyecto Spring Boot con un motor BPM, ya sea embebido en la aplicación o en ejecución por separado. Está disponible en IDE con soporte para Java.
+El asistente crea un proyecto Spring Boot con un motor BPM, ya sea embebido en la aplicación o en ejecución por separado.
+
+NOTE: El asistente solo está disponible en IDE con soporte para Java.
 
 Para abrir el asistente, selecciona *File | New | Project* y elige *Flowset*. Después de hacer clic en *Create*, el IDE importa el proyecto con Gradle o Maven.
 

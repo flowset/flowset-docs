@@ -1,0 +1,98 @@
+[[shortcuts]]
+= Atajos de teclado
+:experimental:
+
+Las teclas de los editores funcionan cuando el lienzo o la tabla tienen el foco. En macOS, usa kbd:[⌘] en lugar de kbd:[Ctrl].
+
+[[bpmn]]
+== Diseñador BPMN
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Tecla | Acción
+
+| kbd:[E]
+| Editar la etiqueta del elemento seleccionado.
+
+| kbd:[R]
+| Cambiar el tipo del elemento seleccionado.
+
+| kbd:[A]
+| Abrir el menú *Append element* del elemento seleccionado.
+
+| kbd:[Delete], kbd:[Backspace]
+| Eliminar los elementos seleccionados.
+
+| Teclas de flecha
+| Mover los elementos seleccionados. Con kbd:[Shift], el desplazamiento es mayor.
+
+| kbd:[Ctrl] + teclas de flecha
+| Desplazar el diagrama.
+
+| kbd:[H], kbd:[L], kbd:[C]
+| Herramientas de mano, lazo y conexión. kbd:[Esc] sale de la herramienta.
+
+| kbd:[T]
+| Activar y desactivar la simulación de tokens. En la simulación: kbd:[L] muestra u oculta el registro, kbd:[Space] pausa y reanuda, kbd:[R] reinicia.
+
+| kbd:[Ctrl+F]
+| Buscar un elemento por nombre o ID.
+
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z]
+| Deshacer y rehacer; el historial se comparte con el IDE.
+|===
+
+[[dmn]]
+== Diseñador DMN
+
+Editor DRD:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Tecla | Acción
+
+| kbd:[E]
+| Editar la etiqueta del elemento seleccionado.
+
+| kbd:[Delete], kbd:[Backspace]
+| Eliminar los elementos seleccionados.
+
+| kbd:[Ctrl+A]
+| Seleccionar todos los elementos.
+
+| Teclas de flecha
+| Mover los elementos seleccionados. Con kbd:[Shift], el desplazamiento es mayor.
+
+| kbd:[Ctrl] + teclas de flecha
+| Desplazar el diagrama.
+
+| kbd:[H], kbd:[L]
+| Herramientas de mano y lazo.
+
+| kbd:[Ctrl+F]
+| Buscar un elemento por nombre o ID. kbd:[Enter] selecciona el elemento encontrado.
+
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z]
+| Deshacer y rehacer; el historial se comparte con el IDE.
+|===
+
+Tabla de decisión:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Tecla | Acción
+
+| kbd:[Enter], kbd:[Shift+Enter]
+| Ir a la celda de abajo o de arriba. kbd:[Enter] en la última regla añade una regla.
+
+| kbd:[Tab], kbd:[Shift+Tab]
+| Ir a la celda siguiente o anterior.
+
+| kbd:[Ctrl+C], kbd:[Ctrl+V]
+| Copiar la regla de la celda seleccionada y pegarla debajo.
+|===
+
+[[ide-actions]]
+== Acciones del editor en el IDE
+
+Las acciones *Token Simulation*, *Minimap* y *Properties Panel* están disponibles en *Find Action*. Para asignarles atajos de teclado, usa *Settings | Keymap*.

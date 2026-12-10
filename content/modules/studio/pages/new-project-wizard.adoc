@@ -1,6 +1,8 @@
 = New Project Wizard
 
-The wizard creates a Spring Boot project with a BPM engine: embedded in the application or running separately. It is available in IDEs with Java support.
+The wizard creates a Spring Boot project with a BPM engine: embedded in the application or running separately.
+
+NOTE: The wizard is available only in IDEs with Java support.
 
 To open the wizard, select *File | New | Project* and choose *Flowset*. After you click *Create*, the IDE imports the project with Gradle or Maven.
 

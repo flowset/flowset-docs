@@ -31,14 +31,12 @@ The dialog fields:
 
 image::new-bpmn-dialog.png[New BPMN diagram dialog]
 
-*BPMN diagram from file* copies an existing `.bpmn` or `.bpmn20.xml` file to the selected folder. Flowable processes are not accepted.
+*BPMN diagram from file* copies an existing `.bpmn` or `.bpmn20.xml` file to the selected folder.
 
 For all *New | Flowset* items:
 
 * The dialog fills in a generated ID, such as `Process_` followed by random characters. Replace it with your own.
 * The ID must start with a Latin letter or an underscore and contain no special characters.
-
-NOTE: With Jmix Studio installed, the process and form items are hidden in Jmix BPM modules. See xref:setup.adoc#jmix[Jmix Studio].
 
 [[interface]]
 == Interface
@@ -82,7 +80,7 @@ Toolbar buttons:
 | Turns <<token-simulation,token simulation>> on and off.
 
 | *Minimap*
-| Shows or hides the minimap. The choice applies to all BPMN tabs and is saved in xref:setup.adoc#settings[settings].
+| Shows or hides the minimap. The choice applies to all BPMN tabs and is saved in xref:settings.adoc[settings].
 
 | *Properties Panel*
 | Shows or hides the properties panel. The choice applies to all BPMN and DMN tabs.
@@ -102,7 +100,6 @@ image::editor-views.png[Editor and Preview mode]
 * The XML and the diagram are one document. A change on the diagram appears in the XML at once, and vice versa.
 * Placing the cursor in the XML selects the element on the diagram. Selecting an element on the diagram moves the cursor in the XML.
 * Undo history is shared with the IDE. kbd:[Ctrl+Z] (kbd:[⌘Z] on macOS) on the canvas undoes changes made both on the diagram and in the XML.
-* Switching modes does not change the file.
 
 [[add-elements]]
 == Adding Elements
@@ -125,50 +122,12 @@ Size:: Drag the handles on the corners and sides of the selected element. Tasks,
 == Navigating the Diagram
 
 * kbd:[Ctrl] (kbd:[⌘] on macOS) + mouse wheel or a pinch zooms around the pointer.
-* The default zoom is set in xref:setup.adoc#settings[settings].
+* The default zoom is set in xref:settings.adoc[settings].
 * On the minimap, click or drag the frame to move the visible area. To hide the minimap, click *−* in its header.
 * To open a collapsed subprocess, click the arrow icon at its bottom right corner. The breadcrumbs in the top left corner of the canvas return to the parent process.
 * To find an element by name or ID, press kbd:[Ctrl+F] (kbd:[⌘F] on macOS) with the canvas focused.
 
-[[shortcuts]]
-== Keyboard Shortcuts
-
-The shortcuts work when the canvas has focus.
-
-[cols="1,2", options="header", frame=none, grid=rows]
-|===
-| Key | Action
-
-| kbd:[E]
-| Edit the label of the selected element.
-
-| kbd:[R]
-| Change the type of the selected element.
-
-| kbd:[A]
-| Open the *Append element* menu for the selected element.
-
-| kbd:[Delete], kbd:[Backspace]
-| Delete the selected elements.
-
-| Arrow keys
-| Move the selected elements. With kbd:[Shift], move them further.
-
-| kbd:[Ctrl] (kbd:[⌘] on macOS) + arrow keys
-| Scroll the diagram.
-
-| kbd:[H], kbd:[L], kbd:[C]
-| Hand, lasso, and connect tools. kbd:[Esc] leaves the tool.
-
-| kbd:[T]
-| Turn token simulation on and off. In the simulation: kbd:[L] shows or hides the log, kbd:[Space] pauses and resumes, kbd:[R] resets.
-
-| kbd:[Ctrl+F] (kbd:[⌘F])
-| Search for an element by name or ID.
-
-| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z] (kbd:[⌘Z], kbd:[⌘⇧Z])
-| Undo and redo, shared with the IDE.
-|===
+For all editor keys, see xref:shortcuts.adoc[].
 
 [[copy-paste]]
 == Copy and Paste

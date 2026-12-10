@@ -31,14 +31,12 @@ Campos del cuadro de diálogo:
 
 image::flowset:studio:new-bpmn-dialog.png[Cuadro de diálogo de nuevo diagrama BPMN]
 
-*BPMN diagram from file* copia un archivo `.bpmn` o `.bpmn20.xml` existente a la carpeta seleccionada. Los procesos de Flowable no se aceptan.
+*BPMN diagram from file* copia un archivo `.bpmn` o `.bpmn20.xml` existente a la carpeta seleccionada.
 
 Para todos los elementos de *New | Flowset*:
 
 * El cuadro de diálogo rellena un ID generado, como `Process_` seguido de caracteres aleatorios. Sustitúyelo por el tuyo.
 * El ID debe empezar con una letra latina o un guion bajo y no contener caracteres especiales.
-
-NOTE: Con Jmix Studio instalado, los elementos de procesos y formularios se ocultan en los módulos de Jmix BPM. Consulta xref:setup.adoc#jmix[Jmix Studio].
 
 [[interface]]
 == Interfaz
@@ -82,7 +80,7 @@ Botones de la barra de herramientas:
 | Activa y desactiva la <<token-simulation,simulación de tokens>>.
 
 | *Minimap*
-| Muestra u oculta el minimapa. La elección se aplica a todas las pestañas BPMN y se guarda en los xref:setup.adoc#settings[ajustes].
+| Muestra u oculta el minimapa. La elección se aplica a todas las pestañas BPMN y se guarda en los xref:settings.adoc[ajustes].
 
 | *Properties Panel*
 | Muestra u oculta el panel de propiedades. La elección se aplica a todas las pestañas BPMN y DMN.
@@ -102,7 +100,6 @@ image::flowset:studio:editor-views.png[Modo Editor and Preview]
 * El XML y el diagrama son un mismo documento. Un cambio en el diagrama aparece de inmediato en el XML, y viceversa.
 * Al colocar el cursor en el XML se selecciona el elemento en el diagrama. Al seleccionar un elemento en el diagrama, el cursor se mueve en el XML.
 * El historial de deshacer se comparte con el IDE. kbd:[Ctrl+Z] (kbd:[⌘Z] en macOS) en el lienzo deshace los cambios hechos tanto en el diagrama como en el XML.
-* Cambiar de modo no modifica el archivo.
 
 [[add-elements]]
 == Adición de elementos
@@ -125,50 +122,12 @@ Tamaño:: Arrastra los tiradores de las esquinas y los lados del elemento selecc
 == Navegación por el diagrama
 
 * kbd:[Ctrl] (kbd:[⌘] en macOS) + rueda del ratón o el gesto de pellizcar amplía o reduce alrededor del puntero.
-* El zoom predeterminado se define en los xref:setup.adoc#settings[ajustes].
+* El zoom predeterminado se define en los xref:settings.adoc[ajustes].
 * En el minimapa, haz clic en el marco o arrástralo para mover el área visible. Para ocultar el minimapa, haz clic en *−* en su encabezado.
 * Para abrir un subproceso contraído, haz clic en el icono de flecha de su esquina inferior derecha. La ruta de navegación de la esquina superior izquierda del lienzo vuelve al proceso principal.
 * Para buscar un elemento por nombre o ID, pulsa kbd:[Ctrl+F] (kbd:[⌘F] en macOS) con el foco en el lienzo.
 
-[[shortcuts]]
-== Atajos de teclado
-
-Los atajos funcionan cuando el lienzo tiene el foco.
-
-[cols="1,2", options="header", frame=none, grid=rows]
-|===
-| Tecla | Acción
-
-| kbd:[E]
-| Editar la etiqueta del elemento seleccionado.
-
-| kbd:[R]
-| Cambiar el tipo del elemento seleccionado.
-
-| kbd:[A]
-| Abrir el menú *Append element* del elemento seleccionado.
-
-| kbd:[Delete], kbd:[Backspace]
-| Eliminar los elementos seleccionados.
-
-| Teclas de flecha
-| Mover los elementos seleccionados. Con kbd:[Shift], el desplazamiento es mayor.
-
-| kbd:[Ctrl] (kbd:[⌘] en macOS) + teclas de flecha
-| Desplazar el diagrama.
-
-| kbd:[H], kbd:[L], kbd:[C]
-| Herramientas de mano, lazo y conexión. kbd:[Esc] sale de la herramienta.
-
-| kbd:[T]
-| Activar y desactivar la simulación de tokens. En la simulación: kbd:[L] muestra u oculta el registro, kbd:[Space] pausa y reanuda, kbd:[R] reinicia.
-
-| kbd:[Ctrl+F] (kbd:[⌘F])
-| Buscar un elemento por nombre o ID.
-
-| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z] (kbd:[⌘Z], kbd:[⌘⇧Z])
-| Deshacer y rehacer; el historial se comparte con el IDE.
-|===
+Para ver todas las teclas del editor, consulta xref:shortcuts.adoc[].
 
 [[copy-paste]]
 == Copiar y pegar

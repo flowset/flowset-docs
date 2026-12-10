@@ -1,6 +1,13 @@
-* xref:studio:index.adoc[]
-** xref:studio:setup.adoc[]
-** xref:studio:bpmn-designer.adoc[]
-** xref:studio:dmn-designer.adoc[]
-** xref:studio:user-form-designer.adoc[]
-** xref:studio:new-project-wizard.adoc[]
+* Studio
+** xref:studio:index.adoc[Übersicht]
+** xref:studio:setup.adoc[Einrichtung]
+** Erste Schritte
+*** xref:studio:new-project-wizard.adoc[Projekt erstellen]
+** Editoren
+*** xref:studio:bpmn-designer.adoc[BPMN-Designer]
+*** xref:studio:dmn-designer.adoc[DMN-Designer]
+*** xref:studio:user-form-designer.adoc[Formular-Designer]
+** Referenz
+*** xref:studio:settings.adoc[Einstellungen]
+*** xref:studio:shortcuts.adoc[Tastenkombinationen]
+** xref:studio:troubleshooting.adoc[Fehlerbehebung]

@@ -1,6 +1,8 @@
 = Assistent für neue Projekte
 
-Der Assistent erstellt ein Spring-Boot-Projekt mit einer BPM-Engine: entweder in die Anwendung eingebettet oder als separater Prozess betrieben. Er ist in IDEs mit Java-Unterstützung verfügbar.
+Der Assistent erstellt ein Spring-Boot-Projekt mit einer BPM-Engine: entweder in die Anwendung eingebettet oder als separater Prozess betrieben.
+
+NOTE: Der Assistent ist nur in IDEs mit Java-Unterstützung verfügbar.
 
 Um den Assistenten zu öffnen, wählen Sie *File | New | Project* und dann *Flowset*. Nachdem Sie auf *Create* geklickt haben, importiert die IDE das Projekt mit Gradle oder Maven.
 

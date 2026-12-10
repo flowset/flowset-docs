@@ -60,7 +60,7 @@ image::flowset:studio:drd-editor-interface.png[DRD-Editor]
 | Eigenschaften des ausgewählten Elements.
 |===
 
-Zum Zoomen verwenden Sie kbd:[Ctrl] (kbd:[⌘] unter macOS) + Mausrad oder eine Pinch-Geste. Um ein Element nach Name oder ID zu finden, drücken Sie kbd:[Ctrl+F] (kbd:[⌘F] unter macOS), während der Canvas den Fokus hat.
+Zum Zoomen verwenden Sie kbd:[Ctrl] (kbd:[⌘] unter macOS) + Mausrad oder eine Pinch-Geste. Um ein Element nach Name oder ID zu finden, drücken Sie kbd:[Ctrl+F] (kbd:[⌘F] unter macOS), während der Canvas den Fokus hat. Alle Tasten der Editoren finden Sie unter xref:shortcuts.adoc[].
 
 [cols="1,2", options="header", frame=none, grid=rows]
 |===

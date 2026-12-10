@@ -60,7 +60,7 @@ image::flowset:studio:drd-editor-interface.png[Editor de DRD]
 | Propiedades del elemento seleccionado.
 |===
 
-Para ampliar o reducir, usa kbd:[Ctrl] (kbd:[⌘] en macOS) + rueda del ratón o el gesto de pellizcar. Para buscar un elemento por nombre o ID, pulsa kbd:[Ctrl+F] (kbd:[⌘F] en macOS) con el foco en el lienzo.
+Para ampliar o reducir, usa kbd:[Ctrl] (kbd:[⌘] en macOS) + rueda del ratón o el gesto de pellizcar. Para buscar un elemento por nombre o ID, pulsa kbd:[Ctrl+F] (kbd:[⌘F] en macOS) con el foco en el lienzo. Para ver todas las teclas del editor, consulta xref:shortcuts.adoc[].
 
 [cols="1,2", options="header", frame=none, grid=rows]
 |===

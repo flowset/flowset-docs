@@ -1,6 +1,13 @@
-* xref:studio:index.adoc[]
-** xref:studio:setup.adoc[]
-** xref:studio:bpmn-designer.adoc[]
-** xref:studio:dmn-designer.adoc[]
-** xref:studio:user-form-designer.adoc[]
-** xref:studio:new-project-wizard.adoc[]
+* Studio
+** xref:studio:index.adoc[Overview]
+** xref:studio:setup.adoc[Installation]
+** Getting Started
+*** xref:studio:new-project-wizard.adoc[Creating a Project]
+** Editors
+*** xref:studio:bpmn-designer.adoc[BPMN Designer]
+*** xref:studio:dmn-designer.adoc[DMN Designer]
+*** xref:studio:user-form-designer.adoc[Form Designer]
+** Reference
+*** xref:studio:settings.adoc[Settings]
+*** xref:studio:shortcuts.adoc[Keyboard Shortcuts]
+** xref:studio:troubleshooting.adoc[Troubleshooting]

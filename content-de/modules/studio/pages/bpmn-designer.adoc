@@ -31,14 +31,12 @@ Die Felder des Dialogs:
 
 image::flowset:studio:new-bpmn-dialog.png[Dialog für ein neues BPMN-Diagramm]
 
-*BPMN diagram from file* kopiert eine vorhandene `.bpmn`- oder `.bpmn20.xml`-Datei in den ausgewählten Ordner. Flowable-Prozesse werden nicht akzeptiert.
+*BPMN diagram from file* kopiert eine vorhandene `.bpmn`- oder `.bpmn20.xml`-Datei in den ausgewählten Ordner.
 
 Für alle Einträge unter *New | Flowset* gilt:
 
 * Der Dialog trägt eine generierte ID ein, zum Beispiel `Process_` gefolgt von zufälligen Zeichen. Ersetzen Sie sie durch Ihre eigene.
 * Die ID muss mit einem lateinischen Buchstaben oder einem Unterstrich beginnen und darf keine Sonderzeichen enthalten.
-
-NOTE: Ist Jmix Studio installiert, sind die Einträge für Prozesse und Formulare in Jmix-BPM-Modulen ausgeblendet. Siehe xref:setup.adoc#jmix[Jmix Studio].
 
 [[interface]]
 == Oberfläche
@@ -82,7 +80,7 @@ Schaltflächen der Symbolleiste:
 | Schaltet die <<token-simulation,Token-Simulation>> ein und aus.
 
 | *Minimap*
-| Blendet die Minimap ein oder aus. Die Auswahl gilt für alle BPMN-Registerkarten und wird in den xref:setup.adoc#settings[Einstellungen] gespeichert.
+| Blendet die Minimap ein oder aus. Die Auswahl gilt für alle BPMN-Registerkarten und wird in den xref:settings.adoc[Einstellungen] gespeichert.
 
 | *Properties Panel*
 | Blendet den Eigenschaftenbereich ein oder aus. Die Auswahl gilt für alle BPMN- und DMN-Registerkarten.
@@ -102,7 +100,6 @@ image::flowset:studio:editor-views.png[Modus Editor and Preview]
 * XML und Diagramm sind ein einziges Dokument. Eine Änderung im Diagramm erscheint sofort im XML und umgekehrt.
 * Wenn Sie den Cursor im XML platzieren, wird das Element im Diagramm ausgewählt. Wenn Sie ein Element im Diagramm auswählen, springt der Cursor im XML dorthin.
 * Rückgängig und Wiederherstellen verwenden denselben Verlauf wie die IDE. kbd:[Ctrl+Z] (kbd:[⌘Z] unter macOS) auf dem Canvas macht Änderungen sowohl im Diagramm als auch im XML rückgängig.
-* Ein Moduswechsel ändert die Datei nicht.
 
 [[add-elements]]
 == Elemente hinzufügen
@@ -125,50 +122,12 @@ Größe:: Ziehen Sie an den Griffen an den Ecken und Seiten des ausgewählten El
 == Im Diagramm navigieren
 
 * kbd:[Ctrl] (kbd:[⌘] unter macOS) + Mausrad oder eine Pinch-Geste zoomt um den Mauszeiger herum.
-* Der Standardzoom wird in den xref:setup.adoc#settings[Einstellungen] festgelegt.
+* Der Standardzoom wird in den xref:settings.adoc[Einstellungen] festgelegt.
 * Klicken Sie auf der Minimap auf den Rahmen oder ziehen Sie ihn, um den sichtbaren Bereich zu verschieben. Um die Minimap auszublenden, klicken Sie in ihrer Kopfzeile auf *−*.
 * Um einen eingeklappten Teilprozess zu öffnen, klicken Sie auf das Pfeilsymbol in seiner unteren rechten Ecke. Die Breadcrumbs in der oberen linken Ecke des Canvas führen zum übergeordneten Prozess zurück.
 * Um ein Element nach Name oder ID zu finden, drücken Sie kbd:[Ctrl+F] (kbd:[⌘F] unter macOS), während der Canvas den Fokus hat.
 
-[[shortcuts]]
-== Tastenkombinationen
-
-Die Tastenkombinationen funktionieren, wenn der Canvas den Fokus hat.
-
-[cols="1,2", options="header", frame=none, grid=rows]
-|===
-| Taste | Aktion
-
-| kbd:[E]
-| Beschriftung des ausgewählten Elements bearbeiten.
-
-| kbd:[R]
-| Typ des ausgewählten Elements ändern.
-
-| kbd:[A]
-| Menü *Append element* für das ausgewählte Element öffnen.
-
-| kbd:[Delete], kbd:[Backspace]
-| Ausgewählte Elemente löschen.
-
-| Pfeiltasten
-| Ausgewählte Elemente verschieben. Mit kbd:[Shift] in größeren Schritten.
-
-| kbd:[Ctrl] (kbd:[⌘] unter macOS) + Pfeiltasten
-| Diagramm scrollen.
-
-| kbd:[H], kbd:[L], kbd:[C]
-| Hand-, Lasso- und Verbindungswerkzeug. kbd:[Esc] beendet das Werkzeug.
-
-| kbd:[T]
-| Token-Simulation ein- und ausschalten. In der Simulation: kbd:[L] blendet das Protokoll ein oder aus, kbd:[Space] pausiert und setzt fort, kbd:[R] setzt zurück.
-
-| kbd:[Ctrl+F] (kbd:[⌘F])
-| Element nach Name oder ID suchen.
-
-| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z] (kbd:[⌘Z], kbd:[⌘⇧Z])
-| Rückgängig und Wiederherstellen, gemeinsam mit der IDE.
-|===
+Alle Tasten der Editoren finden Sie unter xref:shortcuts.adoc[].
 
 [[copy-paste]]
 == Kopieren und Einfügen

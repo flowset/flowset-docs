@@ -1,0 +1,27 @@
+[[settings]]
+= Settings
+
+[[plugin-settings]]
+== Plugin Settings
+
+Open *Settings | Languages & Frameworks | Flowset*:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Setting | Description
+
+| *Editor zoom*
+| Default zoom of the editors.
+
+| *Show the minimap in BPMN editors*
+| Shows the minimap in the xref:bpmn-designer.adoc[]. The *Minimap* toolbar button changes the same setting.
+|===
+
+[[welcome]]
+== Welcome Page
+
+After installation, the plugin opens the *Welcome* tab once. To open it again, select *Help | Flowset Welcome*.
+
+The tab shows the plugin and IDE versions. Click *Copy* to copy them for a support request, or *Check for updates* to look for a newer plugin version.
+
+image::welcome.png[Welcome tab]

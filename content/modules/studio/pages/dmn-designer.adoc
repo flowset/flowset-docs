@@ -60,7 +60,7 @@ image::drd-editor-interface.png[DRD editor]
 | Properties of the selected element.
 |===
 
-To zoom, use kbd:[Ctrl] (kbd:[⌘] on macOS) + mouse wheel or a pinch. To find an element by name or ID, press kbd:[Ctrl+F] (kbd:[⌘F] on macOS) with the canvas focused.
+To zoom, use kbd:[Ctrl] (kbd:[⌘] on macOS) + mouse wheel or a pinch. To find an element by name or ID, press kbd:[Ctrl+F] (kbd:[⌘F] on macOS) with the canvas focused. For all editor keys, see xref:shortcuts.adoc[].
 
 [cols="1,2", options="header", frame=none, grid=rows]
 |===

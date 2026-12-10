@@ -1,0 +1,98 @@
+[[shortcuts]]
+= Keyboard Shortcuts
+:experimental:
+
+The editor keys work when the canvas or the table has focus. On macOS, use kbd:[⌘] instead of kbd:[Ctrl].
+
+[[bpmn]]
+== BPMN Designer
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Key | Action
+
+| kbd:[E]
+| Edit the label of the selected element.
+
+| kbd:[R]
+| Change the type of the selected element.
+
+| kbd:[A]
+| Open the *Append element* menu for the selected element.
+
+| kbd:[Delete], kbd:[Backspace]
+| Delete the selected elements.
+
+| Arrow keys
+| Move the selected elements. With kbd:[Shift], move them further.
+
+| kbd:[Ctrl] + arrow keys
+| Scroll the diagram.
+
+| kbd:[H], kbd:[L], kbd:[C]
+| Hand, lasso, and connect tools. kbd:[Esc] leaves the tool.
+
+| kbd:[T]
+| Turn token simulation on and off. In the simulation: kbd:[L] shows or hides the log, kbd:[Space] pauses and resumes, kbd:[R] resets.
+
+| kbd:[Ctrl+F]
+| Search for an element by name or ID.
+
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z]
+| Undo and redo, shared with the IDE.
+|===
+
+[[dmn]]
+== DMN Designer
+
+DRD editor:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Key | Action
+
+| kbd:[E]
+| Edit the label of the selected element.
+
+| kbd:[Delete], kbd:[Backspace]
+| Delete the selected elements.
+
+| kbd:[Ctrl+A]
+| Select all elements.
+
+| Arrow keys
+| Move the selected elements. With kbd:[Shift], move them further.
+
+| kbd:[Ctrl] + arrow keys
+| Scroll the diagram.
+
+| kbd:[H], kbd:[L]
+| Hand and lasso tools.
+
+| kbd:[Ctrl+F]
+| Search for an element by name or ID. kbd:[Enter] selects the found element.
+
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z]
+| Undo and redo, shared with the IDE.
+|===
+
+Decision table:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Key | Action
+
+| kbd:[Enter], kbd:[Shift+Enter]
+| Move to the cell below or above. kbd:[Enter] in the last rule adds a rule.
+
+| kbd:[Tab], kbd:[Shift+Tab]
+| Move to the next or previous cell.
+
+| kbd:[Ctrl+C], kbd:[Ctrl+V]
+| Copy the rule of the selected cell and paste it below.
+|===
+
+[[ide-actions]]
+== Editor Actions in the IDE
+
+The *Token Simulation*, *Minimap*, and *Properties Panel* actions are available in *Find Action*. To assign shortcuts to them, use *Settings | Keymap*.

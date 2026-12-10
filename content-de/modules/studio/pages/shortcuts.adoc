@@ -1,0 +1,98 @@
+[[shortcuts]]
+= Tastenkombinationen
+:experimental:
+
+Die Tasten der Editoren funktionieren, wenn der Canvas oder die Tabelle den Fokus hat. Unter macOS verwenden Sie kbd:[⌘] statt kbd:[Ctrl].
+
+[[bpmn]]
+== BPMN-Designer
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Taste | Aktion
+
+| kbd:[E]
+| Beschriftung des ausgewählten Elements bearbeiten.
+
+| kbd:[R]
+| Typ des ausgewählten Elements ändern.
+
+| kbd:[A]
+| Menü *Append element* für das ausgewählte Element öffnen.
+
+| kbd:[Delete], kbd:[Backspace]
+| Ausgewählte Elemente löschen.
+
+| Pfeiltasten
+| Ausgewählte Elemente verschieben. Mit kbd:[Shift] in größeren Schritten.
+
+| kbd:[Ctrl] + Pfeiltasten
+| Diagramm scrollen.
+
+| kbd:[H], kbd:[L], kbd:[C]
+| Hand-, Lasso- und Verbindungswerkzeug. kbd:[Esc] beendet das Werkzeug.
+
+| kbd:[T]
+| Token-Simulation ein- und ausschalten. In der Simulation: kbd:[L] blendet das Protokoll ein oder aus, kbd:[Space] pausiert und setzt fort, kbd:[R] setzt zurück.
+
+| kbd:[Ctrl+F]
+| Element nach Name oder ID suchen.
+
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z]
+| Rückgängig und Wiederherstellen, gemeinsam mit der IDE.
+|===
+
+[[dmn]]
+== DMN-Designer
+
+DRD-Editor:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Taste | Aktion
+
+| kbd:[E]
+| Beschriftung des ausgewählten Elements bearbeiten.
+
+| kbd:[Delete], kbd:[Backspace]
+| Ausgewählte Elemente löschen.
+
+| kbd:[Ctrl+A]
+| Alle Elemente auswählen.
+
+| Pfeiltasten
+| Ausgewählte Elemente verschieben. Mit kbd:[Shift] in größeren Schritten.
+
+| kbd:[Ctrl] + Pfeiltasten
+| Diagramm scrollen.
+
+| kbd:[H], kbd:[L]
+| Hand- und Lasso-Werkzeug.
+
+| kbd:[Ctrl+F]
+| Element nach Name oder ID suchen. kbd:[Enter] wählt das gefundene Element aus.
+
+| kbd:[Ctrl+Z], kbd:[Ctrl+Shift+Z]
+| Rückgängig und Wiederherstellen, gemeinsam mit der IDE.
+|===
+
+Entscheidungstabelle:
+
+[cols="1,2", options="header", frame=none, grid=rows]
+|===
+| Taste | Aktion
+
+| kbd:[Enter], kbd:[Shift+Enter]
+| Zur Zelle darunter oder darüber wechseln. kbd:[Enter] in der letzten Regel fügt eine Regel hinzu.
+
+| kbd:[Tab], kbd:[Shift+Tab]
+| Zur nächsten oder vorherigen Zelle wechseln.
+
+| kbd:[Ctrl+C], kbd:[Ctrl+V]
+| Regel der ausgewählten Zelle kopieren und darunter einfügen.
+|===
+
+[[ide-actions]]
+== Editor-Aktionen in der IDE
+
+Die Aktionen *Token Simulation*, *Minimap* und *Properties Panel* sind über *Find Action* verfügbar. Tastenkombinationen weisen Sie ihnen unter *Settings | Keymap* zu.

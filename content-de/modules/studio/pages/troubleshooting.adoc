@@ -1,0 +1,32 @@
+[[troubleshooting]]
+= Fehlerbehebung
+
+[[opens-as-text]]
+== Eine Modelldatei wird als Text geöffnet
+
+* Prüfen Sie unter *Settings | Plugins* auf der Registerkarte *Installed*, ob das mitgelieferte Plugin *Web Browser (JCEF)* aktiviert ist. Die Editoren laufen darin.
+* Prüfen Sie die Dateiendung. Sie muss zu den xref:index.adoc#supported-files[Unterstützten Dateien] gehören.
+
+[[not-loaded]]
+== Der Editor lädt nicht oder reagiert nicht mehr
+
+Wenn der Editor ausfällt, zeigt die Registerkarte *The visual editor could not be loaded*. Das XML bleibt im Texteditor verfügbar.
+
+Gehen Sie in dieser Reihenfolge vor:
+
+. Klicken Sie auf der Registerkarte auf *Reload*.
+. Schließen Sie die Registerkarte und öffnen Sie die Datei erneut.
+. Starten Sie die IDE neu.
+. Leeren Sie die IDE-Caches: Wählen Sie *File | Invalidate Caches* und klicken Sie auf *Invalidate and Restart*.
+
+[[after-update]]
+== Nach der Aktualisierung von 2026.0.1
+
+Weisen Sie die Tastenkombinationen des Plugins neu zu und ersetzen Sie seine Ausführungskonfigurationen. Siehe xref:setup.adoc#update[Aktualisierung von 2026.0.1].
+
+[[report]]
+== Problem melden
+
+Wenn im Plugin ein Fehler auftritt, zeigt die IDE eine Fehlerbenachrichtigung an. Um einen Bericht zu senden, öffnen Sie den Fehler und klicken Sie auf *Report to Flowset Studio team*. Der Bericht enthält den Stacktrace, Ihren Kommentar, die Versionen von Plugin, IDE, Betriebssystem und Java sowie eine anonyme Installations-ID.
+
+Für eine Supportanfrage kopieren Sie die Versionen von Plugin und IDE auf der Registerkarte xref:settings.adoc#welcome[Welcome].
